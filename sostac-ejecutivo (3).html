@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOSTAC Ejecutivo – One Pager Telco B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+<style>
+/* ─── RESET ────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f1e38;
+  --navy2:#1a3260;
+  --navy-light:#2a4a8a;
+  --accent:#1e6ef5;
+  --accent-glow:#3b82f6;
+  --gold:#f59e0b;
+  --gold-light:#fcd34d;
+  --sky:#0ea5e9;
+  --sky-lt:#e0f2fe;
+  --teal:#0d9488;
+  --violet:#7c3aed;
+  --rose:#e11d48;
+  --amber:#d97706;
+  --green:#10b981;
+
+  --bg:#f1f5f9;
+  --bg2:#e8eef8;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --border2:#cbd5e1;
+  --text:#1e293b;
+  --muted:#64748b;
+  --muted2:#94a3b8;
+
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.06);
+  --shadow-xl:0 20px 60px rgba(0,0,0,.14);
+
+  --r:12px;--r-sm:6px;--r-lg:16px;--r-xl:20px;--r-2xl:24px;
+  --font-head:'Sora',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --header-h:62px;
+  --lines-h:38px;
+  --prog-h:4px;
+}
+html{font-size:15px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;
+  padding-top:calc(var(--header-h) + var(--lines-h) + var(--prog-h) + 2px)}
+
+/* ─── LOGIN SCREEN ───────────────────────────────────────────── */
+#login-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-body);
+  transition:opacity .5s ease,visibility .5s ease;
+}
+#login-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+/* Ambient background glows */
+#login-screen::before{
+  content:'';position:absolute;top:-120px;right:-80px;
+  width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,110,245,.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+#login-screen::after{
+  content:'';position:absolute;bottom:-100px;left:-60px;
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+/* Subtle grid texture */
+.login-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+}
+
+.login-box{
+  position:relative;z-index:1;
+  width:100%;max-width:420px;
+  padding:0 20px;
+  animation:loginFadeUp .5s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes loginFadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.login-logo-wrap{
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:32px;
+  gap:12px;
+}
+.login-logo{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,var(--sky),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 28px rgba(30,110,245,.45);
+  font-family:var(--font-head);font-weight:800;font-size:1rem;
+  color:#fff;letter-spacing:-.5px;flex-shrink:0;
+}
+.login-brand{
+  display:flex;flex-direction:column;
+}
+.login-brand-name{
+  font-family:var(--font-head);font-weight:800;font-size:1.3rem;color:#fff;
+  line-height:1.1;letter-spacing:-.02em;
+}
+.login-brand-sub{
+  font-size:.72rem;color:rgba(255,255,255,.45);
+  letter-spacing:.06em;text-transform:uppercase;margin-top:2px;
+}
+
+.login-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;
+  padding:32px 30px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 24px 80px rgba(0,0,0,.4);
+}
+.login-card-title{
+  font-family:var(--font-head);font-size:1.05rem;font-weight:700;
+  color:#fff;margin-bottom:5px;
+}
+.login-card-sub{
+  font-size:.78rem;color:rgba(255,255,255,.45);
+  margin-bottom:26px;line-height:1.55;
+}
+
+.login-field{margin-bottom:16px}
+.login-label{
+  display:block;font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:rgba(255,255,255,.45);margin-bottom:7px;
+  font-family:var(--font-head);
+}
+.login-input-wrap{position:relative}
+.login-input{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  font-family:var(--font-body);font-size:.9rem;
+  color:#fff;outline:none;
+  transition:all .2s;
+  -webkit-font-smoothing:antialiased;
+}
+.login-input::placeholder{color:rgba(255,255,255,.25)}
+.login-input:focus{
+  background:rgba(255,255,255,.11);
+  border-color:var(--accent-glow);
+  box-shadow:0 0 0 3px rgba(59,130,246,.2);
+}
+.login-input.error{
+  border-color:rgba(239,68,68,.7);
+  box-shadow:0 0 0 3px rgba(239,68,68,.15);
+  animation:shake .35s ease;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+
+.login-eye{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:rgba(255,255,255,.3);transition:color .15s;padding:4px;
+}
+.login-eye:hover{color:rgba(255,255,255,.7)}
+.login-eye svg{width:17px;height:17px;display:block}
+
+.login-error{
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);
+  border-radius:8px;padding:10px 13px;
+  font-size:.78rem;color:#fca5a5;
+  display:none;align-items:center;gap:8px;
+  margin-bottom:16px;
+}
+.login-error.show{display:flex}
+.login-error svg{width:14px;height:14px;flex-shrink:0}
+
+.login-btn{
+  width:100%;padding:13px;border-radius:10px;
+  background:var(--accent);color:#fff;border:none;
+  font-family:var(--font-head);font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 20px rgba(30,110,245,.45);
+  letter-spacing:.01em;
+}
+.login-btn:hover{background:#1557cc;box-shadow:0 6px 28px rgba(30,110,245,.55);transform:translateY(-1px)}
+.login-btn:active{transform:translateY(0);box-shadow:0 2px 10px rgba(30,110,245,.35)}
+.login-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.login-btn svg{width:16px;height:16px}
+
+.login-spinner{
+  width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .6s linear infinite;display:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.login-footer{
+  text-align:center;margin-top:20px;
+  font-size:.7rem;color:rgba(255,255,255,.2);
+  line-height:1.6;
+}
+.login-footer strong{color:rgba(255,255,255,.35)}
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────────── */
+h1,h2,h3,h4{font-family:var(--font-head)}
+h1{font-size:1.35rem;font-weight:800}
+h2{font-size:1.05rem;font-weight:700}
+h3{font-size:.9rem;font-weight:600}
+p{line-height:1.6}
+label{font-size:.75rem;font-weight:600;color:var(--muted);display:block;margin-bottom:3px;letter-spacing:.02em}
+small{font-size:.7rem;color:var(--muted2)}
+
+/* ─── HEADER ────────────────────────────────────────────────── */
+#hdr{
+  position:fixed;top:0;left:0;right:0;z-index:120;
+  background:var(--navy);
+  box-shadow:0 2px 24px rgba(0,0,0,.3);
+  display:flex;flex-direction:column;
+}
+#hdr-top{
+  height:var(--header-h);
+  display:flex;align-items:center;gap:14px;
+  padding:0 20px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-logo{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--sky),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-weight:800;font-size:.78rem;color:#fff;
+  letter-spacing:-.5px;box-shadow:0 2px 10px rgba(30,110,245,.45);flex-shrink:0;
+}
+.brand-name{font-family:var(--font-head);font-weight:800;font-size:.95rem;color:#fff;line-height:1.1;white-space:nowrap}
+.brand-sub{font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase}
+
+.hdr-meta{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.hdr-inp{
+  font-family:var(--font-head);font-weight:600;font-size:.88rem;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);
+  color:#fff;border-radius:var(--r-sm);padding:6px 12px;outline:none;
+  transition:all .15s;
+}
+.hdr-inp:focus{background:rgba(255,255,255,.14);border-color:var(--accent-glow);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.hdr-inp::placeholder{color:rgba(255,255,255,.3)}
+#inp-nombre{width:220px}
+#inp-fecha{width:140px;font-size:.78rem}
+.version-badge{
+  font-size:.7rem;font-weight:700;letter-spacing:.05em;
+  background:rgba(245,158,11,.2);color:var(--gold-light);
+  border:1px solid rgba(245,158,11,.3);border-radius:var(--r-sm);
+  padding:4px 10px;white-space:nowrap;cursor:text;outline:none;
+  font-family:var(--font-head);
+}
+.version-badge:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,158,11,.2)}
+.hdr-spacer{flex:1}
+.hdr-actions{display:flex;gap:5px;flex-wrap:nowrap;align-items:center}
+
+/* PROGRESS */
+#prog-wrap{
+  height:var(--prog-h);background:rgba(255,255,255,.08);
+  position:relative;overflow:hidden;
+}
+#prog-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  transition:width .5s cubic-bezier(.4,0,.2,1);min-width:0;position:relative;
+}
+#prog-bar::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:40px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4));
+}
+#prog-pct{
+  position:absolute;right:16px;top:-22px;
+  font-size:.65rem;font-weight:700;color:var(--gold-light);
+  font-family:var(--font-head);
+}
+
+/* LINE CHIPS BAR */
+#lines-bar{
+  height:var(--lines-h);
+  background:rgba(0,0,0,.18);
+  display:flex;align-items:center;gap:6px;
+  padding:0 20px;
+  border-top:1px solid rgba(255,255,255,.06);
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  scrollbar-width:none;
+}
+#lines-bar::-webkit-scrollbar{display:none}
+.lines-label{
+  font-size:.65rem;color:rgba(255,255,255,.35);
+  text-transform:uppercase;letter-spacing:.07em;
+  font-family:var(--font-head);font-weight:600;flex-shrink:0;
+}
+#line-chips{display:flex;gap:5px;flex-wrap:nowrap;align-items:center}
+.lchip{
+  display:inline-flex;align-items:center;
+  padding:4px 14px;border-radius:20px;font-size:.74rem;font-weight:600;
+  font-family:var(--font-head);cursor:pointer;transition:all .15s;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);
+  border:1.5px solid transparent;white-space:nowrap;flex-shrink:0;
+}
+.lchip:hover{background:rgba(255,255,255,.15);color:#fff}
+.lchip.active{
+  background:var(--accent);color:#fff;
+  border-color:rgba(255,255,255,.2);
+  box-shadow:0 2px 10px rgba(30,110,245,.45);
+}
+.lchip-add{
+  display:inline-flex;align-items:center;
+  padding:4px 11px;border-radius:20px;font-size:.73rem;flex-shrink:0;
+  cursor:pointer;background:transparent;color:rgba(255,255,255,.45);
+  border:1.5px dashed rgba(255,255,255,.22);transition:all .15s;
+  font-family:var(--font-body);white-space:nowrap;
+}
+.lchip-add:hover{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.07)}
+
+/* ─── BUTTONS ───────────────────────────────────────────────── */
+.btn{
+  padding:7px 13px;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  cursor:pointer;border:none;transition:all .15s;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-family:var(--font-body);letter-spacing:.02em;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:13px;height:13px;flex-shrink:0}
+.btn-ghost{background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12)}
+.btn-ghost:hover{background:rgba(255,255,255,.13);color:#fff}
+.btn-sky{background:var(--sky);color:#fff;box-shadow:0 2px 8px rgba(14,165,233,.35)}
+.btn-sky:hover{background:#0284c7}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(16,185,129,.35)}
+.btn-green:hover{background:#059669}
+.btn-blue{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(30,110,245,.4)}
+.btn-blue:hover{background:#1557cc;box-shadow:0 4px 14px rgba(30,110,245,.5)}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 2px 8px rgba(245,158,11,.4)}
+.btn-gold:hover{background:#d97706}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border2)}
+.btn-outline:hover{background:var(--bg);border-color:var(--accent)}
+.btn-danger-sm{background:none;border:none;cursor:pointer;color:#cbd5e1;font-size:.9rem;transition:color .15s;line-height:1;padding:2px 4px}
+.btn-danger-sm:hover{color:var(--rose)}
+.btn-sm{padding:5px 10px;font-size:.74rem}
+.btn-xs{padding:3px 8px;font-size:.68rem;border-radius:5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ─── LAYOUT ────────────────────────────────────────────────── */
+#app-body{
+  display:grid;
+  grid-template-columns:1fr 400px;
+  gap:18px;padding:18px 20px;
+  max-width:1580px;margin:0 auto;
+  align-items:start;
+}
+@media(max-width:1100px){
+  #app-body{grid-template-columns:1fr}
+  #preview-col{display:none}
+}
+#editor-col{display:flex;flex-direction:column;gap:10px}
+
+/* ─── SECTION CARDS ─────────────────────────────────────────── */
+.sc{
+  background:var(--card);border-radius:var(--r-2xl);
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  overflow:hidden;transition:box-shadow .2s;margin-bottom:14px;
+}
+.sc:hover{box-shadow:var(--shadow-lg)}
+
+.sc-hdr{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;cursor:pointer;
+  user-select:none;transition:background .15s;
+}
+.sc-hdr:hover{background:var(--bg)}
+
+.sc-num{
+  width:38px;height:38px;border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;font-family:var(--font-head);flex-shrink:0;
+  letter-spacing:.02em;
+}
+.sc-title-grp{flex:1}
+.sc-suplabel{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:2px}
+.sc-title{font-size:.98rem;font-weight:700;font-family:var(--font-head);color:var(--text)}
+.sc-status{display:flex;align-items:center;gap:6px}
+.sc-pct{font-size:.7rem;font-weight:600;color:var(--muted2)}
+.sc-chev{
+  color:var(--muted2);flex-shrink:0;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sc.open .sc-chev{transform:rotate(180deg)}
+.sc-divider{border:none;border-top:1px solid var(--border);margin:0 22px}
+
+.sc-body{
+  padding:0 22px;
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;
+  display:flex;flex-direction:column;gap:13px;
+}
+.sc.open .sc-body{
+  padding-top:18px;
+  padding-bottom:22px;
+  max-height:4000px;
+}
+
+/* Section color accents */
+.s1 .sc-num{background:rgba(30,110,245,.1);color:#1e6ef5}
+.s2 .sc-num{background:rgba(16,185,129,.1);color:#10b981}
+.s3 .sc-num{background:rgba(139,92,246,.1);color:#8b5cf6}
+.s4 .sc-num{background:rgba(245,158,11,.1);color:#f59e0b}
+.s5 .sc-num{background:rgba(239,68,68,.1);color:#ef4444}
+.s6 .sc-num{background:rgba(14,165,233,.1);color:#0ea5e9}
+
+/* ─── FORM ───────────────────────────────────────────────────── */
+.fg{display:flex;flex-direction:column;gap:3px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fr4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+
+input[type=text],input[type=date],textarea,select{
+  width:100%;padding:7px 11px;
+  border:1.5px solid var(--border);border-radius:9px;
+  font-family:var(--font-body);font-size:.82rem;color:var(--text);
+  background:#fff;outline:none;transition:all .15s;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--sky);
+  box-shadow:0 0 0 3px rgba(14,165,233,.1);
+}
+textarea{resize:vertical;min-height:62px}
+.cc{text-align:right;font-size:.68rem;color:var(--muted2);margin-top:1px}
+.cc.warn{color:var(--amber)}
+.cc.over{color:var(--rose)}
+.field-key input:placeholder-shown{border-color:var(--amber)!important}
+
+.toggle-g{display:flex;gap:5px;flex-wrap:wrap}
+.topt{
+  padding:5px 12px;border-radius:7px;font-size:.75rem;font-weight:500;
+  cursor:pointer;border:1.5px solid var(--border);background:#fff;
+  transition:all .15s;user-select:none;font-family:var(--font-body);
+}
+.topt:hover{border-color:var(--sky);color:var(--sky)}
+.topt.sel{background:var(--sky);color:#fff;border-color:var(--sky)}
+
+/* ─── OBJECTIVES ────────────────────────────────────────────── */
+.obj-card{
+  border:1.5px solid var(--border);border-radius:11px;padding:13px;
+  display:flex;flex-direction:column;gap:9px;background:#fafcff;position:relative;
+  transition:border-color .15s;
+}
+.obj-card:hover{border-color:var(--border2)}
+.obj-del{position:absolute;top:10px;right:10px}
+.type-badge{
+  display:inline-block;padding:2px 8px;border-radius:20px;
+  font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:var(--font-head);
+}
+.tc{background:#dbeafe;color:#1d4ed8}
+.td{background:#dcfce7;color:#166534}
+.tm{background:#fce7f3;color:#9d174d}
+
+/* ─── SUGGESTION PANEL ───────────────────────────────────────── */
+.sug-panel{
+  background:linear-gradient(135deg,#e0f2fe,#dbeafe);
+  border-radius:11px;padding:13px;border:1px solid #bae6fd;
+}
+.sug-panel-title{font-size:.8rem;font-weight:700;color:#0369a1;margin-bottom:9px;font-family:var(--font-head)}
+.sug-tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.stab{
+  padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:600;
+  cursor:pointer;border:1px solid #bae6fd;background:#fff;
+  transition:all .15s;font-family:var(--font-head);
+}
+.stab.active{background:var(--sky);color:#fff;border-color:var(--sky)}
+.sug-list{display:flex;flex-direction:column;gap:5px;max-height:185px;overflow-y:auto}
+.sug-item{
+  display:flex;align-items:center;gap:7px;
+  background:#fff;border-radius:7px;padding:7px 9px;
+  border:1px solid #e0f2fe;
+}
+.sug-item-txt{flex:1;font-size:.76rem;line-height:1.35;color:var(--text)}
+.btn-addsug{
+  padding:3px 8px;border-radius:5px;font-size:.68rem;font-weight:700;
+  cursor:pointer;background:var(--sky);color:#fff;border:none;
+  flex-shrink:0;transition:all .15s;font-family:var(--font-head);
+}
+.btn-addsug:hover{background:#0284c7}
+.btn-addsug:disabled{background:#94a3b8;cursor:not-allowed}
+.sug-tipo{font-size:.62rem;color:var(--muted2);white-space:nowrap}
+
+/* ─── TACTIC FRENTE ─────────────────────────────────────────── */
+.frente-wrap{border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:8px}
+.frente-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--border);
+}
+.frente-name{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-head)}
+.frente-body{padding:10px;display:flex;flex-direction:column;gap:6px}
+.tac-initiative{
+  border:1.5px solid var(--border);border-radius:9px;padding:10px;
+  background:#fff;position:relative;
+}
+.prio-b{
+  display:inline-block;padding:1px 7px;border-radius:20px;
+  font-size:.63rem;font-weight:700;font-family:var(--font-head);
+}
+.pa{background:#fee2e2;color:#991b1b}
+.pm{background:#fef9c3;color:#854d0e}
+.pb{background:#dcfce7;color:#166534}
+
+/* ─── ACCIÓN ─────────────────────────────────────────────────── */
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.resp-card{border:1px solid var(--border);border-radius:9px;padding:10px;background:#fafcff}
+.resp-card label{font-size:.7rem}
+.ql-chips{display:flex;gap:6px}
+.ql-chip{
+  padding:5px 16px;border-radius:20px;font-size:.8rem;font-weight:700;
+  cursor:pointer;border:2px solid var(--border);background:#fff;
+  transition:all .15s;user-select:none;font-family:var(--font-head);
+}
+.ql-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.budget-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+
+/* ─── KPI ────────────────────────────────────────────────────── */
+.kpi-card{border:1.5px solid var(--border);border-radius:10px;padding:11px;background:#fafcff}
+.kpi-name{font-size:.76rem;font-weight:700;color:var(--navy);margin-bottom:7px;font-family:var(--font-head)}
+
+/* ─── PREVIEW ────────────────────────────────────────────────── */
+#preview-col{position:sticky;top:calc(var(--header-h) + var(--lines-h) + var(--prog-h) + 20px);
+  max-height:calc(100vh - var(--header-h) - var(--lines-h) - var(--prog-h) - 40px);overflow-y:auto;}
+#preview-col::-webkit-scrollbar{width:4px}
+#preview-col::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.prev-card{
+  background:var(--card);border-radius:var(--r-2xl);
+  box-shadow:var(--shadow-xl);border:1px solid var(--border);overflow:hidden;
+}
+.prev-top{
+  background:var(--navy);padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.prev-top h3{font-size:.72rem;font-family:var(--font-head);color:rgba(255,255,255,.65);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.prev-inner{background:#fff}
+
+/* ONE-PAGER — preview-header (navy with glows) */
+#preview-header{
+  background:var(--navy);
+  padding:16px 20px 14px;
+  position:relative;overflow:hidden;
+}
+#preview-header::before{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,110,245,.25) 0%,transparent 70%);
+}
+#preview-header::after{
+  content:'';position:absolute;bottom:-15px;left:40%;
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.2) 0%,transparent 70%);
+}
+.pv-product-name{
+  font-family:var(--font-head);font-size:1.1rem;font-weight:800;
+  color:#fff;margin-bottom:4px;position:relative;
+}
+.pv-meta-row{display:flex;align-items:center;gap:10px;position:relative;flex-wrap:wrap}
+.pv-meta-tag{font-size:.63rem;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:4px}
+.pv-meta-tag svg{width:9px;height:9px;flex-shrink:0}
+.pv-meta-divider{width:1px;height:10px;background:rgba(255,255,255,.2)}
+.pv-caption{
+  position:absolute;bottom:6px;right:14px;
+  font-size:.6rem;color:rgba(255,255,255,.35);
+  font-family:var(--font-head);font-weight:600;letter-spacing:.06em;
+}
+
+/* ONE-PAGER — preview-body */
+.pv-body{padding:14px 18px 18px}
+.pv-section{margin-bottom:13px}
+.pv-section-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.pv-section-icon{
+  width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:800;font-family:var(--font-head);flex-shrink:0;
+}
+.pv-section-title{
+  font-family:var(--font-head);font-size:.7rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.08em;
+}
+.pv-content{
+  background:var(--bg);border-radius:10px;
+  padding:9px 11px;font-size:.73rem;
+  color:var(--muted);line-height:1.5;
+}
+.pv-kv{display:flex;gap:6px;margin-bottom:4px}
+.pv-kv:last-child{margin-bottom:0}
+.pv-k{
+  font-size:.62rem;font-weight:700;color:var(--muted2);
+  text-transform:uppercase;letter-spacing:.05em;
+  flex-shrink:0;min-width:62px;
+}
+.pv-v{font-size:.71rem;color:var(--text);line-height:1.4}
+.pv-empty{color:var(--muted2);font-style:italic;font-size:.7rem}
+.pv-divider{border:none;border-top:1px solid var(--border);margin:10px 0}
+
+/* Section icon colors matching reference */
+.psi-s{background:rgba(30,110,245,.1);color:#1e6ef5}
+.psi-o{background:rgba(16,185,129,.1);color:#10b981}
+.psi-st{background:rgba(139,92,246,.1);color:#8b5cf6}
+.psi-t{background:rgba(245,158,11,.1);color:#f59e0b}
+.psi-a{background:rgba(239,68,68,.1);color:#ef4444}
+.psi-c{background:rgba(14,165,233,.1);color:#0ea5e9}
+
+/* ─── MODAL ──────────────────────────────────────────────────── */
+.modal-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);
+  z-index:1000;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(3px);
+}
+.modal-box{
+  background:#fff;border-radius:var(--r-lg);padding:26px;
+  width:90%;max-width:500px;max-height:82vh;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,.22);
+}
+.modal-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;color:var(--navy);font-family:var(--font-head)}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+/* ─── HELP DRAWER ────────────────────────────────────────────── */
+#help-dr{
+  position:fixed;right:0;top:0;bottom:0;width:340px;background:#fff;
+  box-shadow:-4px 0 40px rgba(0,0,0,.14);z-index:300;
+  transform:translateX(110%);transition:transform .3s ease;overflow-y:auto;padding:24px;
+}
+#help-dr.open{transform:translateX(0)}
+.help-close{float:right;background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--muted);line-height:1}
+.hs{margin-bottom:18px}
+.hs h3{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid var(--border);font-family:var(--font-head)}
+.hs p,.hs li{font-size:.77rem;color:var(--muted);line-height:1.65}
+.hs ul{padding-left:15px}
+.hs li{margin-bottom:3px}
+.hs code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.7rem}
+
+/* ─── PRESENTATION ───────────────────────────────────────────── */
+#pres-ov{
+  position:fixed;inset:0;background:#050d1a;
+  z-index:500;display:none;align-items:center;justify-content:center;flex-direction:column;
+}
+#pres-ov.open{display:flex}
+#pres-wrap{
+  width:min(1280px,98vw);
+  aspect-ratio:16/9;
+  background:#fff;border-radius:8px;overflow:hidden;
+  box-shadow:0 0 100px rgba(30,110,245,.25);
+  position:relative;
+}
+#pres-close{
+  position:fixed;top:16px;right:16px;
+  background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:var(--r);
+  padding:8px 16px;cursor:pointer;font-size:.8rem;font-weight:600;z-index:10;
+  display:flex;align-items:center;gap:6px;transition:background .15s;font-family:var(--font-body);
+}
+#pres-close:hover{background:rgba(255,255,255,.25)}
+#pres-hint{font-size:.72rem;color:rgba(255,255,255,.35);margin-top:10px;font-family:var(--font-body)}
+#pres-inner{
+  width:100%;height:100%;
+  transform-origin:top left;overflow:hidden;
+}
+#pres-inner .pv-product-name{font-size:1.5rem}
+#pres-inner .pv-content{padding:10px 14px}
+#pres-inner .pv-k{font-size:.7rem}
+#pres-inner .pv-v{font-size:.8rem}
+#pres-inner .pv-empty{font-size:.72rem}
+#pres-inner .pv-meta-tag{font-size:.72rem}
+
+/* ─── NOTIFY ─────────────────────────────────────────────────── */
+#notif{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--navy);color:#fff;padding:9px 18px;
+  border-radius:12px;font-size:.8rem;font-weight:500;
+  box-shadow:var(--shadow-lg);z-index:9999;
+  opacity:0;transition:opacity .3s;pointer-events:none;
+  font-family:var(--font-body);
+}
+#notif.show{opacity:1}
+
+/* ─── MISC ───────────────────────────────────────────────────── */
+.empty-hint{
+  text-align:center;padding:20px;color:var(--muted2);
+  border:2px dashed var(--border);border-radius:10px;
+  font-size:.78rem;
+}
+.sep{border:none;border-top:1px solid var(--border);margin:4px 0}
+.tag{
+  display:inline-block;padding:1px 7px;border-radius:20px;
+  font-size:.63rem;font-weight:600;font-family:var(--font-head);
+}
+.section-tag{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);font-size:.67rem;border-radius:4px;padding:1px 6px}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px}
+
+/* ─── VERSIONS DRAWER ───────────────────────────────────────── */
+#versions-dr{
+  position:fixed;right:0;top:0;bottom:0;width:380px;
+  background:var(--card);
+  box-shadow:-6px 0 48px rgba(0,0,0,.16);
+  z-index:310;
+  transform:translateX(110%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  border-left:1px solid var(--border);
+}
+#versions-dr.open{transform:translateX(0)}
+
+.vdr-head{
+  background:var(--navy);
+  padding:18px 20px 16px;
+  flex-shrink:0;
+}
+.vdr-head-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.vdr-title{
+  font-family:var(--font-head);font-size:.95rem;font-weight:800;color:#fff;
+  display:flex;align-items:center;gap:8px;
+}
+.vdr-title-icon{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;flex-shrink:0;
+}
+.vdr-close{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);border-radius:6px;
+  padding:5px 9px;cursor:pointer;font-size:.8rem;transition:all .15s;
+  font-family:var(--font-body);
+}
+.vdr-close:hover{background:rgba(255,255,255,.2);color:#fff}
+
+.vdr-save-area{
+  background:rgba(255,255,255,.07);border-radius:10px;
+  border:1px solid rgba(255,255,255,.12);padding:11px 12px;
+}
+.vdr-save-label{
+  font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:rgba(255,255,255,.45);margin-bottom:7px;font-family:var(--font-head);
+}
+.vdr-save-row{display:flex;gap:7px;align-items:center}
+.vdr-name-inp{
+  flex:1;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);
+  color:#fff;border-radius:7px;padding:7px 11px;
+  font-size:.8rem;font-family:var(--font-body);outline:none;transition:all .15s;
+}
+.vdr-name-inp::placeholder{color:rgba(255,255,255,.35)}
+.vdr-name-inp:focus{background:rgba(255,255,255,.16);border-color:var(--gold)}
+.btn-save-ver{
+  padding:7px 13px;border-radius:7px;font-size:.76rem;font-weight:700;
+  background:var(--gold);color:var(--navy);border:none;cursor:pointer;
+  font-family:var(--font-head);white-space:nowrap;transition:all .15s;flex-shrink:0;
+}
+.btn-save-ver:hover{background:#d97706;transform:scale(.98)}
+
+.vdr-body{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:0;
+}
+.vdr-body::-webkit-scrollbar{width:4px}
+.vdr-body::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.vdr-count{
+  font-size:.7rem;color:var(--muted2);margin-bottom:12px;
+  font-family:var(--font-head);font-weight:600;letter-spacing:.02em;
+}
+
+.vdr-empty{
+  text-align:center;padding:40px 20px;
+  color:var(--muted2);font-size:.83rem;line-height:1.65;
+}
+.vdr-empty svg{
+  display:block;margin:0 auto 12px;opacity:.3;
+}
+
+.vcard{
+  border:1.5px solid var(--border);border-radius:12px;
+  padding:13px 14px;margin-bottom:9px;background:#fff;
+  transition:border-color .15s,box-shadow .15s;position:relative;
+}
+.vcard:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(30,110,245,.08)}
+.vcard.is-current{border-color:var(--accent);background:#f0f7ff}
+.vcard.is-current::before{
+  content:'Activa';
+  position:absolute;top:10px;right:11px;
+  font-size:.6rem;font-weight:700;letter-spacing:.05em;
+  background:var(--accent);color:#fff;border-radius:20px;padding:2px 7px;
+  font-family:var(--font-head);text-transform:uppercase;
+}
+
+.vc-top{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px}
+.vc-line-dot{
+  width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:800;font-family:var(--font-head);
+  margin-top:1px;
+}
+.vc-info{flex:1;min-width:0}
+.vc-name{
+  font-size:.85rem;font-weight:700;color:var(--text);
+  font-family:var(--font-head);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vc-meta{
+  font-size:.68rem;color:var(--muted2);margin-top:3px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.vc-meta-sep{width:3px;height:3px;background:var(--border2);border-radius:50%;flex-shrink:0}
+
+.vc-pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.vc-pill{
+  font-size:.62rem;font-weight:600;padding:2px 8px;border-radius:20px;
+  background:var(--bg);color:var(--muted);border:1px solid var(--border);
+  font-family:var(--font-head);
+}
+
+.vc-prog{
+  height:4px;background:var(--bg);border-radius:10px;margin-bottom:11px;overflow:hidden;
+}
+.vc-prog-bar{height:100%;border-radius:10px;transition:width .3s}
+
+.vc-actions{display:flex;gap:6px;align-items:center}
+.btn-restore{
+  flex:1;padding:6px 10px;border-radius:7px;font-size:.74rem;font-weight:700;
+  background:var(--navy);color:#fff;border:none;cursor:pointer;
+  font-family:var(--font-head);transition:all .15s;display:flex;align-items:center;gap:5px;justify-content:center;
+}
+.btn-restore:hover{background:var(--navy2);box-shadow:0 2px 10px rgba(15,30,56,.2)}
+.btn-restore svg{width:12px;height:12px;flex-shrink:0}
+.btn-del-ver{
+  padding:6px 8px;border-radius:7px;font-size:.74rem;
+  background:none;border:1.5px solid var(--border);color:var(--muted2);
+  cursor:pointer;transition:all .15s;display:flex;align-items:center;
+}
+.btn-del-ver:hover{border-color:#fca5a5;color:var(--rose);background:#fff1f2}
+@media(max-width:700px){
+  .fr,.fr3,.fr4{grid-template-columns:1fr}
+  #hdr-top{gap:5px}
+  .btn{padding:5px 8px}
+  #app-body{padding:10px;gap:10px}
+  .resp-grid,.budget-grid{grid-template-columns:1fr}
+}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px;flex-shrink:0}
+.sdone{background:var(--green)}
+.spartial{background:var(--amber)}
+.sempty{background:var(--border2)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ LOGIN SCREEN ════════════════ -->
+<div id="login-screen">
+  <div class="login-grid"></div>
+  <div class="login-box">
+
+    <div class="login-logo-wrap">
+      <div class="login-logo">S·</div>
+      <div class="login-brand">
+        <div class="login-brand-name">SOSTAC<span style="color:var(--sky)">·</span>Ejecutivo</div>
+        <div class="login-brand-sub">Telco B2B · Antel Empresas</div>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-card-title">Bienvenido</div>
+      <div class="login-card-sub">Ingresa tus credenciales para acceder al workspace de planificación.</div>
+
+      <div class="login-error" id="login-error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <span id="login-error-msg">Usuario o contraseña incorrectos.</span>
+      </div>
+
+      <div class="login-field">
+        <label class="login-label">Usuario</label>
+        <div class="login-input-wrap">
+          <input class="login-input" id="login-user" type="text" placeholder="Ingresa tu usuario…" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+      </div>
+
+      <div class="login-field">
+        <label class="login-label">Contraseña</label>
+        <div class="login-input-wrap">
+          <input class="login-input" id="login-pass" type="password" placeholder="••••••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="login-eye" onclick="togglePassVis()" tabindex="-1" id="eye-btn" title="Mostrar/ocultar">
+            <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="login-btn" id="login-btn" onclick="doLogin()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <div class="login-spinner" id="login-spinner"></div>
+        <span id="login-btn-txt">Ingresar</span>
+      </button>
+    </div>
+
+    <div class="login-footer">
+      <strong>Antel Empresas</strong> · SOSTAC Ejecutivo v1.0<br>
+      Acceso restringido a usuarios autorizados
+    </div>
+
+  </div>
+</div>
+
+<header id="hdr">
+  <div id="hdr-top">
+    <div class="brand">
+      <div class="brand-logo">S·</div>
+      <div>
+        <div class="brand-name">SOSTAC<span style="color:var(--sky)">·</span>Ejecutivo</div>
+        <div class="brand-sub">One Pager · Telco B2B</div>
+      </div>
+    </div>
+    <div class="hdr-meta">
+      <input class="hdr-inp" id="inp-nombre" type="text" placeholder="Nombre del documento…">
+      <input class="hdr-inp" id="inp-fecha" type="date">
+      <div class="version-badge" contenteditable="true" id="inp-version" spellcheck="false">v1.0 DRAFT</div>
+    </div>
+    <div class="hdr-spacer"></div>
+    <div class="hdr-actions">
+      <button class="btn btn-ghost btn-sm" onclick="openHelp()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Ayuda
+      </button>
+      <button class="btn btn-ghost btn-sm" onclick="openLineModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Líneas
+      </button>
+      <button class="btn btn-ghost btn-sm" onclick="exportJSON()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        JSON
+      </button>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Importar
+        <input type="file" accept=".json" onchange="doImport(event)" style="display:none">
+      </label>
+      <button class="btn btn-ghost btn-sm" onclick="saveState()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Guardar
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btn-versions" onclick="openVersions()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Versiones <span id="ver-count-badge" style="display:none;background:var(--gold);color:var(--navy);border-radius:20px;padding:0 5px;font-size:.62rem;font-weight:800;margin-left:1px"></span>
+      </button>
+      <button class="btn btn-ghost btn-sm" onclick="exportPNG()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        PNG
+      </button>
+      <button class="btn btn-gold btn-sm" onclick="exportPDF()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        PDF
+      </button>
+      <button class="btn btn-blue btn-sm" onclick="openPresentation()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Presentar
+      </button>
+    </div>
+  </div>
+  <div id="prog-wrap">
+    <div id="prog-bar" style="width:0%">
+      <span id="prog-pct">0%</span>
+    </div>
+  </div>
+  <div id="lines-bar">
+    <span class="lines-label">Línea:</span>
+    <div id="line-chips"></div>
+    <button class="lchip-add" onclick="addNewLine()">+ Nueva</button>
+  </div>
+</header>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<div id="app-body">
+  <div id="editor-col">
+
+    <!-- S1: SITUACIÓN -->
+    <div class="sc s1" id="card-s1">
+      <div class="sc-hdr" onclick="toggleSection('s1')">
+        <div class="sc-num">S</div>
+        <div class="sc-title-grp">
+          <div class="sc-suplabel">01 · Situación</div>
+          <div class="sc-title">Contexto de mercado y estado actual</div>
+        </div>
+        <div class="sc-status">
+          <div class="status-dot sempty" id="dot-s1"></div>
+          <span class="sc-pct" id="pct-s1">0%</span>
+        </div>
+        <svg class="sc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <hr class="sc-divider">
+      <div class="sc-body" id="body-s1">
+        <div class="fg">
+          <label>Tamaño de oportunidad (mercado / segmento)*</label>
+          <textarea id="s-tamano" placeholder="Ej.: Mercado addressable de SDWAN en LATAM ≈ USD X M. Segmento objetivo: PYME+ 200–2 000 empleados." oninput="upd()"></textarea>
+        </div>
+        <div class="fg">
+          <label>Posicionamiento actual (percepción de marca en el mercado)*</label>
+          <textarea id="s-posicion" placeholder="Cómo nos perciben los compradores hoy vs. cómo queremos ser percibidos." oninput="upd()"></textarea>
+        </div>
+        <div class="fg">
+          <label>Competidores clave*</label>
+          <textarea id="s-competidores" placeholder="Lista top 3–5 competidores directos e indirectos, diferenciadores." oninput="upd()"></textarea>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label>Performance actual (pipeline / leads / revenue)</label>
+            <textarea id="s-performance" placeholder="Pipeline actual, MQL/mes, tasa cierre, NRR…" oninput="upd()"></textarea>
+          </div>
+          <div class="fg">
+            <label>Capacidades internas (fortalezas / brechas)</label>
+            <textarea id="s-capacidades" placeholder="Equipo comercial, herramientas, recursos de marketing, gaps." oninput="upd()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2: OBJETIVOS -->
+    <div class="sc s2" id="card-s2">
+      <div class="sc-hdr" onclick="toggleSection('s2')">
+        <div class="sc-num">O</div>
+        <div class="sc-title-grp">
+          <div class="sc-suplabel">02 · Objetivos</div>
+          <div class="sc-title">Metas medibles — Comercial · Demanda · Marca</div>
+        </div>
+        <div class="sc-status">
+          <div class="status-dot sempty" id="dot-s2"></div>
+          <span class="sc-pct" id="pct-s2">0%</span>
+        </div>
+        <svg class="sc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <hr class="sc-divider">
+      <div class="sc-body" id="body-s2">
+
+        <!-- Suggestion panel -->
+        <div class="sug-panel" id="sug-panel">
+          <div class="sug-panel-title">✦ Sugerencias de objetivos Telco — <span id="sug-line-name">línea seleccionada</span></div>
+          <div class="sug-tabs" id="sug-tabs">
+            <div class="stab active" data-tipo="comercial" onclick="setSugTab('comercial')">Comercial</div>
+            <div class="stab" data-tipo="demanda" onclick="setSugTab('demanda')">Demanda</div>
+            <div class="stab" data-tipo="marca" onclick="setSugTab('marca')">Marca</div>
+          </div>
+          <div class="sug-list" id="sug-list"></div>
+        </div>
+
+        <div id="obj-list"></div>
+
+        <button class="btn btn-outline btn-sm" onclick="addObj()">+ Agregar objetivo manualmente</button>
+        <div id="obj-warn" style="display:none;font-size:.75rem;color:var(--rose);font-weight:600">⚠ Máximo 5 objetivos permitidos</div>
+      </div>
+    </div>
+
+    <!-- S3: ESTRATEGIA -->
+    <div class="sc s3" id="card-s3">
+      <div class="sc-hdr" onclick="toggleSection('s3')">
+        <div class="sc-num">ST</div>
+        <div class="sc-title-grp">
+          <div class="sc-suplabel">03 · Estrategia</div>
+          <div class="sc-title">Decisiones estratégicas y dirección</div>
+        </div>
+        <div class="sc-status">
+          <div class="status-dot sempty" id="dot-s3"></div>
+          <span class="sc-pct" id="pct-s3">0%</span>
+        </div>
+        <svg class="sc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <hr class="sc-divider">
+      <div class="sc-body" id="body-s3">
+        <div class="fg">
+          <label>Segmento prioritario*</label>
+          <input type="text" id="e-segmento" placeholder="Ej.: CISO / IT Manager en empresas 500+ empleados, sectores Finanzas y Gobierno" oninput="upd()">
+        </div>
+        <div class="fg">
+          <label>Propuesta de valor diferencial* <span style="color:var(--muted2)">(máx. 160 caracteres)</span></label>
+          <textarea id="e-propuesta" placeholder="Declaración única que diferencia nuestra oferta de la competencia…" maxlength="180" oninput="upd();countPV()" rows="2"></textarea>
+          <div class="cc" id="cc-pv">0 / 160</div>
+        </div>
+        <div class="fg">
+          <label>Nivel de mensaje</label>
+          <div class="toggle-g" id="tg-nivel">
+            <div class="topt sel" data-val="tecnico" onclick="setToggle('nivel',this,'e-nivel')">Técnico</div>
+            <div class="topt" data-val="ejecutivo" onclick="setToggle('nivel',this,'e-nivel')">Ejecutivo</div>
+            <div class="topt" data-val="educativo" onclick="setToggle('nivel',this,'e-nivel')">Educativo</div>
+          </div>
+          <input type="hidden" id="e-nivel" value="tecnico">
+        </div>
+        <div class="fg">
+          <label>Rol en portafolio</label>
+          <div class="toggle-g" id="tg-rol">
+            <div class="topt sel" data-val="core" onclick="setToggle('rol',this,'e-rol')">Core</div>
+            <div class="topt" data-val="crosssell" onclick="setToggle('rol',this,'e-rol')">Cross-sell</div>
+            <div class="topt" data-val="puerta" onclick="setToggle('rol',this,'e-rol')">Puerta de entrada</div>
+          </div>
+          <input type="hidden" id="e-rol" value="core">
+        </div>
+      </div>
+    </div>
+
+    <!-- S4: TÁCTICAS -->
+    <div class="sc s4" id="card-s4">
+      <div class="sc-hdr" onclick="toggleSection('s4')">
+        <div class="sc-num">T</div>
+        <div class="sc-title-grp">
+          <div class="sc-suplabel">04 · Tácticas</div>
+          <div class="sc-title">Frentes de ejecución e iniciativas</div>
+        </div>
+        <div class="sc-status">
+          <div class="status-dot sempty" id="dot-s4"></div>
+          <span class="sc-pct" id="pct-s4">0%</span>
+        </div>
+        <svg class="sc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <hr class="sc-divider">
+      <div class="sc-body" id="body-s4" id="tac-body">
+        <div id="tac-frentes"></div>
+      </div>
+    </div>
+
+    <!-- S5: ACCIÓN -->
+    <div class="sc s5" id="card-s5">
+      <div class="sc-hdr" onclick="toggleSection('s5')">
+        <div class="sc-num">A</div>
+        <div class="sc-title-grp">
+          <div class="sc-suplabel">05 · Acción</div>
+          <div class="sc-title">Responsables · Timeline · Presupuesto</div>
+        </div>
+        <div class="sc-status">
+          <div class="status-dot sempty" id="dot-s5"></div>
+          <span class="sc-pct" id="pct-s5">0%</span>
+        </div>
+        <svg class="sc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <hr class="sc-divider">
+      <div class="sc-body" id="body-s5">
+        <div>
+          <label style="margin-bottom:8px">Responsables por frente</label>
+          <div class="resp-grid">
+            <div class="resp-card">
+              <div style="font-size:.7rem;font-weight:700;color:var(--sky);margin-bottom:6px;font-family:var(--font-head)">🔥 Generación de demanda</div>
+              <div class="fg"><label>Nombre</label><input type="text" id="r-dem-nombre" placeholder="Nombre…" oninput="upd()"></div>
+              <div class="fg"><label>Rol</label><input type="text" id="r-dem-rol" placeholder="Cargo / rol…" oninput="upd()"></div>
+            </div>
+            <div class="resp-card">
+              <div style="font-size:.7rem;font-weight:700;color:var(--teal);margin-bottom:6px;font-family:var(--font-head)">📝 Contenido</div>
+              <div class="fg"><label>Nombre</label><input type="text" id="r-con-nombre" placeholder="Nombre…" oninput="upd()"></div>
+              <div class="fg"><label>Rol</label><input type="text" id="r-con-rol" placeholder="Cargo / rol…" oninput="upd()"></div>
+            </div>
+            <div class="resp-card">
+              <div style="font-size:.7rem;font-weight:700;color:var(--violet);margin-bottom:6px;font-family:var(--font-head)">🎯 Conversión</div>
+              <div class="fg"><label>Nombre</label><input type="text" id="r-cnv-nombre" placeholder="Nombre…" oninput="upd()"></div>
+              <div class="fg"><label>Rol</label><input type="text" id="r-cnv-rol" placeholder="Cargo / rol…" oninput="upd()"></div>
+            </div>
+            <div class="resp-card">
+              <div style="font-size:.7rem;font-weight:700;color:var(--amber);margin-bottom:6px;font-family:var(--font-head)">💼 Habilitación</div>
+              <div class="fg"><label>Nombre</label><input type="text" id="r-hab-nombre" placeholder="Nombre…" oninput="upd()"></div>
+              <div class="fg"><label>Rol</label><input type="text" id="r-hab-rol" placeholder="Cargo / rol…" oninput="upd()"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label style="margin-bottom:8px">Timeline trimestral</label>
+          <div class="ql-chips" id="ql-chips">
+            <div class="ql-chip" data-q="Q1" onclick="toggleQ(this)">Q1</div>
+            <div class="ql-chip" data-q="Q2" onclick="toggleQ(this)">Q2</div>
+            <div class="ql-chip" data-q="Q3" onclick="toggleQ(this)">Q3</div>
+            <div class="ql-chip" data-q="Q4" onclick="toggleQ(this)">Q4</div>
+          </div>
+        </div>
+        <div>
+          <label style="margin-bottom:8px">Presupuesto</label>
+          <div class="fr" style="grid-template-columns:1fr;margin-bottom:6px">
+            <div class="fg"><label>Total (USD)</label><input type="text" id="b-total" placeholder="Ej.: 50,000" oninput="upd()"></div>
+          </div>
+          <div class="budget-grid">
+            <div class="fg"><label>Demanda</label><input type="text" id="b-dem" placeholder="USD…" oninput="upd()"></div>
+            <div class="fg"><label>Contenido</label><input type="text" id="b-con" placeholder="USD…" oninput="upd()"></div>
+            <div class="fg"><label>Conversión</label><input type="text" id="b-cnv" placeholder="USD…" oninput="upd()"></div>
+            <div class="fg"><label>Habilitación</label><input type="text" id="b-hab" placeholder="USD…" oninput="upd()"></div>
+            <div class="fg" style="grid-column:1/-1"><label>Dependencias críticas</label><textarea id="a-dep" placeholder="Ej.: Aprobación legal de materiales, integración CRM, contratación de agencia…" oninput="upd()"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: CONTROL -->
+    <div class="sc s6" id="card-s6">
+      <div class="sc-hdr" onclick="toggleSection('s6')">
+        <div class="sc-num">C</div>
+        <div class="sc-title-grp">
+          <div class="sc-suplabel">06 · Control</div>
+          <div class="sc-title">KPIs: CPL · MQL→SQL · Pipeline · Ingresos · ROI</div>
+        </div>
+        <div class="sc-status">
+          <div class="status-dot sempty" id="dot-s6"></div>
+          <span class="sc-pct" id="pct-s6">0%</span>
+        </div>
+        <svg class="sc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <hr class="sc-divider">
+      <div class="sc-body" id="body-s6">
+        <div id="kpi-list"></div>
+      </div>
+    </div>
+
+  </div><!-- /editor-col -->
+
+  <!-- ════ PREVIEW ════ -->
+  <div id="preview-col">
+    <div class="prev-card">
+      <div class="prev-top">
+        <h3>Vista One-Pager</h3>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="exportPNG()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>PNG
+          </button>
+          <button class="btn btn-gold btn-sm" onclick="exportPDF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>PDF
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="openPresentation()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="preview-container">
+        <div id="preview-render"><!-- rendered by JS --></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app-body -->
+
+<!-- ════════════════ HELP DRAWER ════════════════ -->
+<div id="help-dr">
+  <button class="help-close" onclick="closeHelp()">✕</button>
+  <h2 style="font-family:var(--font-head);color:var(--navy);margin-bottom:16px;font-size:1.1rem">Guía de uso</h2>
+
+  <div class="hs">
+    <h3>¿Cómo completar el SOSTAC?</h3>
+    <ul>
+      <li>Completa cada sección comenzando por <strong>Situación</strong> — los campos marcados con * son obligatorios para el cálculo de completitud.</li>
+      <li>En <strong>Objetivos</strong>, usa las sugerencias Telco para agilizar la creación; máximo 5 objetivos activos.</li>
+      <li><strong>Estrategia</strong>: la propuesta de valor tiene límite de 160 caracteres — sé conciso.</li>
+      <li><strong>Tácticas</strong>: cada frente puede tener múltiples iniciativas con prioridad (Alta/Media/Baja).</li>
+      <li><strong>Acción</strong>: asigna un responsable por frente y activa los trimestres del plan.</li>
+      <li><strong>Control</strong>: revisa que las metas de KPI sean realistas y que la cadencia esté acordada.</li>
+    </ul>
+  </div>
+
+  <div class="hs">
+    <h3>Sugerencias de objetivos</h3>
+    <p>Al seleccionar una Línea de producto (ej. Seguridad, Nube), la sección de Objetivos muestra plantillas contextuales. Haz clic en <strong>+ Agregar</strong> para añadir un objetivo con campos pre-llenados y luego edítalos.</p>
+  </div>
+
+  <div class="hs">
+    <h3>Exportar a PowerPoint</h3>
+    <ul>
+      <li><strong>PNG (recomendado):</strong> Exporta la Vista One-Pager a 2× resolución. Abre PowerPoint → Insertar → Imagen → Escala para llenar el slide.</li>
+      <li><strong>PDF:</strong> Genera un PDF apaisado de la Vista One-Pager, listo para compartir.</li>
+      <li><strong>Modo Presentación:</strong> Muestra el One-Pager en proporción 16:9 para revisiones en pantalla.</li>
+    </ul>
+  </div>
+
+  <div class="hs">
+    <h3>Gestión de líneas</h3>
+    <ul>
+      <li>Crea múltiples líneas de producto con su propio SOSTAC independiente.</li>
+      <li>Usa <strong>Duplicar</strong> para copiar una línea base y adaptarla.</li>
+      <li>Todos los datos se guardan automáticamente en tu navegador (LocalStorage).</li>
+    </ul>
+  </div>
+
+  <div class="hs">
+    <h3>JSON Import / Export</h3>
+    <p>Exporta tu workspace completo como <code>.json</code> para hacer backup o compartirlo con tu equipo. Usa <strong>Importar</strong> para restaurarlo.</p>
+  </div>
+</div>
+
+<!-- ════════════════ LINE MODAL ════════════════ -->
+<div class="modal-ov" id="line-modal" style="display:none" onclick="closeLineModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title">⊞ Gestión de Líneas de producto</div>
+    <div id="modal-line-list"></div>
+    <hr style="border-color:var(--border);margin:14px 0">
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="text" id="new-line-input" placeholder="Nombre nueva línea…" style="flex:1" onkeydown="if(event.key==='Enter')addNewLineFromModal()">
+      <button class="btn btn-sky" onclick="addNewLineFromModal()">+ Crear</button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeLineModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PRESENTATION OVERLAY ════════════════ -->
+<div id="pres-ov">
+  <button id="pres-close" onclick="closePresentation()">✕ Salir</button>
+  <div id="pres-wrap">
+    <div id="pres-inner"></div>
+  </div>
+  <div id="pres-hint">Modo Presentación 16:9 · Presiona ESC o ✕ para salir</div>
+</div>
+
+<!-- ════════════════ VERSIONS DRAWER ════════════════ -->
+<div id="versions-dr">
+  <div class="vdr-head">
+    <div class="vdr-head-top">
+      <div class="vdr-title">
+        <div class="vdr-title-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        Versiones guardadas
+      </div>
+      <button class="vdr-close" onclick="closeVersions()">✕ Cerrar</button>
+    </div>
+    <div class="vdr-save-area">
+      <div class="vdr-save-label">Guardar snapshot actual</div>
+      <div class="vdr-save-row">
+        <input class="vdr-name-inp" id="ver-name-inp" type="text" placeholder="Nombre de esta versión…" maxlength="60" onkeydown="if(event.key==='Enter')saveVersion()">
+        <button class="btn-save-ver" onclick="saveVersion()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="vdr-body" id="ver-list-body">
+    <!-- rendered by JS -->
+  </div>
+</div>
+
+<!-- ════════════════ NOTIFICATION ════════════════ -->
+<div id="notif"></div>
+
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+// ══════════════════════════════════════════════════════════════
+//  DATA — SUGGESTED OBJECTIVES PER LINE
+// ══════════════════════════════════════════════════════════════
+const SUGGESTIONS = {
+  Seguridad: {
+    comercial: [
+      {desc:"Pipeline generado por Seguridad Gestionada (USD) en 90 días", metrica:"USD pipeline calificado", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Director Comercial"},
+      {desc:"Ingresos recurrentes (MRR) por servicios gestionados (SOC/MDR)", metrica:"MRR USD", baseline:"USD —", meta:"USD —", horizonte:"Q3 2025", responsable:"VP Revenue"},
+      {desc:"Ratio de conversión propuesta→contrato en Seguridad", metrica:"% conversión", baseline:"—%", meta:"—%", horizonte:"Q4 2025", responsable:"Sales Manager"},
+    ],
+    demanda: [
+      {desc:"SQL generados de CISO / IT Manager en cuentas enterprise", metrica:"# SQL / mes", baseline:"— SQLs/mes", meta:"— SQLs/mes", horizonte:"Q2 2025", responsable:"Demand Gen Lead"},
+      {desc:"Tasa de conversión demo→propuesta formal en ciberseguridad", metrica:"% demo-to-proposal", baseline:"—%", meta:"—%", horizonte:"Q3 2025", responsable:"Pre-Sales"},
+      {desc:"CPL (Costo por Lead) en campañas de Seguridad B2B", metrica:"USD / lead", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Marketing Mgr"},
+      {desc:"MQL generados por contenido técnico (white papers / webinars)", metrica:"# MQL / mes", baseline:"— MQL/mes", meta:"— MQL/mes", horizonte:"Q3 2025", responsable:"Contenido & Demand"},
+    ],
+    marca: [
+      {desc:"Share of Voice en LinkedIn sobre 'seguridad gestionada' y 'ciberseguridad telco'", metrica:"% SoV mensual", baseline:"—%", meta:"—%", horizonte:"Q3 2025", responsable:"Brand Manager"},
+      {desc:"Asistencia acumulada a webinars técnicos de Seguridad", metrica:"# asistentes", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"Marketing"},
+      {desc:"Menciones positivas / PR en medios especializados (Seg. TI)", metrica:"# menciones/trimestre", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"Comunicaciones"},
+    ],
+  },
+  Nube: {
+    comercial: [
+      {desc:"Pipeline calificado para soluciones DR / Backup en la nube", metrica:"USD pipeline", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Director Comercial"},
+      {desc:"Ingresos por cross-sell Nube a clientes de conectividad existentes", metrica:"USD revenue cross-sell", baseline:"USD —", meta:"USD —", horizonte:"Q3 2025", responsable:"Account Management"},
+      {desc:"Número de contratos nuevos IaaS / Hosting firmados en el período", metrica:"# contratos nuevos", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"VP Sales"},
+    ],
+    demanda: [
+      {desc:"MQL generados por keywords 'backup empresarial' y 'DR cloud'", metrica:"# MQL / mes", baseline:"— MQL/mes", meta:"— MQL/mes", horizonte:"Q2 2025", responsable:"Demand Gen"},
+      {desc:"CPL (Search) en campañas de Nube / Compute B2B", metrica:"USD / lead", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Marketing Mgr"},
+      {desc:"Tasa de conversión landing Nube→solicitud de demo", metrica:"% conv landing", baseline:"—%", meta:"—%", horizonte:"Q3 2025", responsable:"Digital & CRO"},
+    ],
+    marca: [
+      {desc:"Tráfico orgánico mensual a páginas de Nube / IaaS", metrica:"# visitas / mes", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"SEO & Contenido"},
+      {desc:"Engagement (likes+comentarios+shares) en contenido de casos de éxito en Nube", metrica:"Engagement rate", baseline:"—%", meta:"—%", horizonte:"Q4 2025", responsable:"Social Media"},
+      {desc:"Posición promedio en SERP para keywords clave de Nube", metrica:"Posición orgánica", baseline:"—", meta:"Top —", horizonte:"Q4 2025", responsable:"SEO"},
+    ],
+  },
+  Datos: {
+    comercial: [
+      {desc:"Oportunidades calificadas (SAL) en analítica de datos / BI", metrica:"# SAL / trimestre", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Sales Manager"},
+      {desc:"Revenue generado por data products y analítica avanzada", metrica:"USD revenue", baseline:"USD —", meta:"USD —", horizonte:"Q4 2025", responsable:"VP Revenue"},
+      {desc:"Pipeline de Data Lake / Data Platform en cuentas target", metrica:"USD pipeline", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Director Comercial"},
+    ],
+    demanda: [
+      {desc:"Leads generados por contenido educativo (guías, casos, demos grabadas)", metrica:"# leads / mes", baseline:"— leads/mes", meta:"— leads/mes", horizonte:"Q2 2025", responsable:"Content Marketing"},
+      {desc:"Tasa de conversión landing Datos→demo en vivo", metrica:"% conv", baseline:"—%", meta:"—%", horizonte:"Q3 2025", responsable:"Digital & CRO"},
+      {desc:"CPL en ABM para cuentas objetivo de Analítica de Datos", metrica:"USD / lead ABM", baseline:"USD —", meta:"USD —", horizonte:"Q3 2025", responsable:"Demand Gen"},
+    ],
+    marca: [
+      {desc:"Descargas de whitepaper / reporte de datos por mes", metrica:"# descargas / mes", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Contenido"},
+      {desc:"Tiempo promedio en página y scroll depth en contenido de Datos", metrica:"Seg. en página / scroll%", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"Analytics & UX"},
+      {desc:"Seguidores y crecimiento en comunidad de datos / BI en LinkedIn", metrica:"% crecimiento mensual", baseline:"—%", meta:"—%", horizonte:"Q4 2025", responsable:"Brand & Community"},
+    ],
+  },
+  IoT: {
+    comercial: [
+      {desc:"Pipeline IoT/M2M por vertical (logística, agro, retail, utilities)", metrica:"USD pipeline por vertical", baseline:"USD —", meta:"USD —", horizonte:"Q3 2025", responsable:"Vertical Lead"},
+      {desc:"Contratos IoT nuevos en segmento PYME+ por trimestre", metrica:"# contratos", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"Sales Manager IoT"},
+      {desc:"Revenue recurrente mensual por conectividad M2M/SIM activa", metrica:"MRR USD", baseline:"USD —", meta:"USD —", horizonte:"Q4 2025", responsable:"VP Revenue"},
+    ],
+    demanda: [
+      {desc:"Reuniones de negocio agendadas mediante campañas ABM verticales IoT", metrica:"# reuniones / mes", baseline:"—", meta:"—", horizonte:"Q2 2025", responsable:"ABM Manager"},
+      {desc:"Leads calificados en ferias y eventos de vertical (logística/agro)", metrica:"# leads eventos", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Field Marketing"},
+      {desc:"CPL en LinkedIn Ads segmentado por rol (Gerente Operaciones/CTO)", metrica:"USD / lead", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Demand Gen"},
+    ],
+    marca: [
+      {desc:"Awareness por vertical en LinkedIn: impresiones y alcance de campaña IoT", metrica:"# impresiones / mes", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Brand Manager"},
+      {desc:"Menciones y referencias a nuestra solución IoT en medios de industria", metrica:"# menciones / trimestre", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"PR & Comunicaciones"},
+      {desc:"NPS de clientes beta en proyectos piloto IoT", metrica:"NPS score", baseline:"—", meta:"≥ —", horizonte:"Q4 2025", responsable:"Customer Success"},
+    ],
+  },
+  Conectividad: {
+    comercial: [
+      {desc:"Pipeline de renovación y upsell en conectividad empresarial (SD-WAN/MPLS)", metrica:"USD pipeline renovación", baseline:"USD —", meta:"USD —", horizonte:"Q2 2025", responsable:"Account Mgr"},
+      {desc:"Nuevos contratos de conectividad empresarial en segmento Corporativo", metrica:"# contratos nuevos", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Director Comercial"},
+    ],
+    demanda: [
+      {desc:"MQL por campañas digitales (Search + LinkedIn) en SDWAN", metrica:"# MQL / mes", baseline:"—", meta:"—", horizonte:"Q2 2025", responsable:"Demand Gen"},
+      {desc:"Solicitudes de propuesta técnica (RFP) recibidas en el período", metrica:"# RFPs", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Pre-Sales"},
+    ],
+    marca: [
+      {desc:"Share of Voice en búsquedas de 'conectividad empresarial' y 'SD-WAN LATAM'", metrica:"% SoV", baseline:"—%", meta:"—%", horizonte:"Q4 2025", responsable:"Brand"},
+      {desc:"NPS de clientes empresariales en conectividad", metrica:"NPS", baseline:"—", meta:"≥ —", horizonte:"Q4 2025", responsable:"Customer Experience"},
+    ],
+  },
+  Identidad: {
+    comercial: [
+      {desc:"Pipeline de IAM / Zero Trust en cuentas enterprise", metrica:"USD pipeline", baseline:"USD —", meta:"USD —", horizonte:"Q3 2025", responsable:"Director Comercial"},
+      {desc:"Ingresos por servicios de Identidad Gestionada (IDaaS)", metrica:"MRR USD", baseline:"USD —", meta:"USD —", horizonte:"Q4 2025", responsable:"VP Revenue"},
+    ],
+    demanda: [
+      {desc:"SQL generados con perfil CISO / CTO para soluciones IAM", metrica:"# SQL / mes", baseline:"—", meta:"—", horizonte:"Q2 2025", responsable:"Demand Gen"},
+      {desc:"Tasa de conversión awareness→demo en campañas Zero Trust", metrica:"% conv", baseline:"—%", meta:"—%", horizonte:"Q3 2025", responsable:"Digital"},
+    ],
+    marca: [
+      {desc:"Posicionamiento como referente en Zero Trust / IAM en eventos clave", metrica:"# ponencias / menciones", baseline:"—", meta:"—", horizonte:"Q4 2025", responsable:"Brand & Eventos"},
+      {desc:"Descargas de guía Zero Trust para ejecutivos", metrica:"# descargas", baseline:"—", meta:"—", horizonte:"Q3 2025", responsable:"Content"},
+    ],
+  },
+};
+
+const DEFAULT_LINES = ["Seguridad","Nube","Datos","IoT"];
+const KPI_DEFAULTS = [
+  {nombre:"CPL", def:"Costo por Lead generado en campañas de la línea", fuente:"CRM / Plataforma ad", meta:"", cadencia:"mensual"},
+  {nombre:"MQL→SQL", def:"Tasa de conversión de leads calificados de marketing a ventas", fuente:"CRM (ej. HubSpot / Salesforce)", meta:"", cadencia:"mensual"},
+  {nombre:"Pipeline generado", def:"USD total de oportunidades abiertas atribuibles a la línea", fuente:"CRM Pipeline Report", meta:"", cadencia:"semanal"},
+  {nombre:"Ingresos atribuibles", def:"Revenue cerrado directamente atribuible a iniciativas de marketing de la línea", fuente:"CRM Won Deals", meta:"", cadencia:"trimestral"},
+  {nombre:"ROI", def:"(Ingresos atribuibles - Inversión) / Inversión × 100", fuente:"Finance + CRM", meta:"", cadencia:"trimestral"},
+];
+const FRENTES = [
+  {key:"demanda", label:"🔥 Generación de demanda", hint:"Paid + orgánico: SEM, LinkedIn Ads, eventos, SDR outbound…"},
+  {key:"contenido", label:"📝 Contenido", hint:"Educación + autoridad: blog, white papers, casos, webinars…"},
+  {key:"conversion", label:"🎯 Conversión", hint:"Landing pages, demos, CTAs, lead nurturing, retargeting…"},
+  {key:"habilitacion", label:"💼 Habilitación comercial", hint:"Decks, battlecards, argumentarios, casos de éxito, calculadoras ROI…"},
+];
+
+// ── STATE ──────────────────────────────────────────────────────
+let state = {v:3, currentId:null, nombre:"SOSTAC Ejecutivo", fecha:today(), version:"v1.0", lines:[]};
+let sugTab = "comercial";
+let openSections = new Set(["s1"]);
+
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function emptyLine(name){
+  const id = "l_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
+  return {
+    id, name,
+    sostac:{
+      situacion:{tamano:"",posicion:"",competidores:"",performance:"",capacidades:""},
+      objetivos:[],
+      estrategia:{segmento:"",propuesta:"",nivel:"tecnico",rol:"core"},
+      tacticas:{demanda:[],contenido:[],conversion:[],habilitacion:[]},
+      accion:{
+        responsables:{
+          dem:{nombre:"",rol:""}, con:{nombre:"",rol:""},
+          cnv:{nombre:"",rol:""}, hab:{nombre:"",rol:""}
+        },
+        timeline:{Q1:false,Q2:false,Q3:false,Q4:false},
+        presupuesto:{total:"",dem:"",con:"",cnv:"",hab:""},
+        dependencias:""
+      },
+      control: KPI_DEFAULTS.map(k=>({...k,meta:"",cadencia:k.cadencia}))
+    }
+  };
+}
+
+function currentLine(){
+  return state.lines.find(l=>l.id===state.currentId)||state.lines[0]||null;
+}
+
+// ── LOAD / SAVE ────────────────────────────────────────────────
+function loadState(){
+  try{
+    const s = localStorage.getItem("sostac_v3");
+    if(s){
+      const parsed = JSON.parse(s);
+      state = {...state,...parsed};
+      // migrate lines if needed
+      if(!state.lines||!state.lines.length) initDefaults();
+      if(!state.currentId||!state.lines.find(l=>l.id===state.currentId)){
+        state.currentId = state.lines[0].id;
+      }
+    } else {
+      initDefaults();
+    }
+  }catch(e){console.warn(e);initDefaults();}
+}
+
+function initDefaults(){
+  state.lines = DEFAULT_LINES.map(n=>emptyLine(n));
+  state.currentId = state.lines[0].id;
+}
+
+function saveState(){
+  localStorage.setItem("sostac_v3", JSON.stringify(state));
+  notify("Guardado correctamente ✓");
+}
+
+// ── RENDER ALL ─────────────────────────────────────────────────
+function renderAll(){
+  renderLineChips();
+  renderHdrMeta();
+  fillForm();
+  renderObjectives();
+  renderSuggestions();
+  renderTacticas();
+  renderKPIs();
+  renderOnePager();
+  updateProgress();
+  updateSectionDots();
+  updateVerCountBadge();
+}
+
+function renderHdrMeta(){
+  document.getElementById("inp-nombre").value = state.nombre||"";
+  document.getElementById("inp-fecha").value = state.fecha||today();
+  const vEl=document.getElementById("inp-version");
+  if(vEl) vEl.textContent = state.version||"v1.0 DRAFT";
+}
+
+function renderLineChips(){
+  const cont = document.getElementById("line-chips");
+  cont.innerHTML = "";
+  state.lines.forEach(l=>{
+    const d = document.createElement("div");
+    d.className = "lchip"+(l.id===state.currentId?" active":"");
+    d.textContent = l.name;
+    d.onclick = ()=>switchLine(l.id);
+    cont.appendChild(d);
+  });
+}
+
+// ── FILL FORM ──────────────────────────────────────────────────
+function fillForm(){
+  const cl = currentLine();
+  if(!cl) return;
+  const s = cl.sostac;
+  // Situación
+  v("s-tamano", s.situacion.tamano);
+  v("s-posicion", s.situacion.posicion);
+  v("s-competidores", s.situacion.competidores);
+  v("s-performance", s.situacion.performance);
+  v("s-capacidades", s.situacion.capacidades);
+  // Estrategia
+  v("e-segmento", s.estrategia.segmento);
+  v("e-propuesta", s.estrategia.propuesta);
+  v("e-nivel", s.estrategia.nivel);
+  v("e-rol", s.estrategia.rol);
+  setToggleVal("nivel", s.estrategia.nivel);
+  setToggleVal("rol", s.estrategia.rol);
+  countPV();
+  // Acción
+  v("r-dem-nombre",s.accion.responsables.dem.nombre);
+  v("r-dem-rol",s.accion.responsables.dem.rol);
+  v("r-con-nombre",s.accion.responsables.con.nombre);
+  v("r-con-rol",s.accion.responsables.con.rol);
+  v("r-cnv-nombre",s.accion.responsables.cnv.nombre);
+  v("r-cnv-rol",s.accion.responsables.cnv.rol);
+  v("r-hab-nombre",s.accion.responsables.hab.nombre);
+  v("r-hab-rol",s.accion.responsables.hab.rol);
+  v("b-total",s.accion.presupuesto.total);
+  v("b-dem",s.accion.presupuesto.dem);
+  v("b-con",s.accion.presupuesto.con);
+  v("b-cnv",s.accion.presupuesto.cnv);
+  v("b-hab",s.accion.presupuesto.hab);
+  v("a-dep",s.accion.dependencias);
+  // Timeline
+  document.querySelectorAll(".ql-chip").forEach(c=>{
+    c.classList.toggle("active",!!s.accion.timeline[c.dataset.q]);
+  });
+}
+
+function v(id,val){ const el=document.getElementById(id); if(el) el.value=val||""; }
+
+// ── UPDATA (collect form → state) ─────────────────────────────
+function upd(){
+  const cl = currentLine(); if(!cl) return;
+  const s = cl.sostac;
+  // meta
+  state.nombre = document.getElementById("inp-nombre").value;
+  state.fecha = document.getElementById("inp-fecha").value;
+  state.version = document.getElementById("inp-version")?.textContent||"v1.0";
+  // Situación
+  s.situacion.tamano = g("s-tamano");
+  s.situacion.posicion = g("s-posicion");
+  s.situacion.competidores = g("s-competidores");
+  s.situacion.performance = g("s-performance");
+  s.situacion.capacidades = g("s-capacidades");
+  // Estrategia
+  s.estrategia.segmento = g("e-segmento");
+  s.estrategia.propuesta = g("e-propuesta");
+  s.estrategia.nivel = g("e-nivel");
+  s.estrategia.rol = g("e-rol");
+  // Acción
+  s.accion.responsables.dem.nombre = g("r-dem-nombre");
+  s.accion.responsables.dem.rol = g("r-dem-rol");
+  s.accion.responsables.con.nombre = g("r-con-nombre");
+  s.accion.responsables.con.rol = g("r-con-rol");
+  s.accion.responsables.cnv.nombre = g("r-cnv-nombre");
+  s.accion.responsables.cnv.rol = g("r-cnv-rol");
+  s.accion.responsables.hab.nombre = g("r-hab-nombre");
+  s.accion.responsables.hab.rol = g("r-hab-rol");
+  s.accion.presupuesto.total = g("b-total");
+  s.accion.presupuesto.dem = g("b-dem");
+  s.accion.presupuesto.con = g("b-con");
+  s.accion.presupuesto.cnv = g("b-cnv");
+  s.accion.presupuesto.hab = g("b-hab");
+  s.accion.dependencias = g("a-dep");
+
+  localStorage.setItem("sostac_v3", JSON.stringify(state));
+  renderOnePager();
+  updateProgress();
+  updateSectionDots();
+}
+
+function g(id){ const el=document.getElementById(id); return el?el.value:""; }
+
+// ── TOGGLE SECTIONS ────────────────────────────────────────────
+function toggleSection(id){
+  const card = document.getElementById("card-"+id);
+  if(!card) return;
+  card.classList.toggle("open");
+}
+
+// ── TOGGLE OPTS ────────────────────────────────────────────────
+function setToggle(groupId, el, hiddenId){
+  document.querySelectorAll("#tg-"+groupId+" .topt").forEach(e=>e.classList.remove("sel"));
+  el.classList.add("sel");
+  document.getElementById(hiddenId).value = el.dataset.val;
+  upd();
+}
+function setToggleVal(groupId, val){
+  document.querySelectorAll(`#tg-${groupId} .topt`).forEach(e=>{
+    e.classList.toggle("sel", e.dataset.val===val);
+  });
+}
+
+// ── TIMELINE ──────────────────────────────────────────────────
+function toggleQ(el){
+  el.classList.toggle("active");
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.accion.timeline[el.dataset.q] = el.classList.contains("active");
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderOnePager();
+}
+
+// ── CHAR COUNTER ──────────────────────────────────────────────
+function countPV(){
+  const v=document.getElementById("e-propuesta").value.length;
+  const cc=document.getElementById("cc-pv");
+  cc.textContent=v+" / 160";
+  cc.className="cc"+(v>160?" over":v>130?" warn":"");
+}
+
+// ── OBJECTIVES ────────────────────────────────────────────────
+function renderObjectives(){
+  const cl=currentLine(); if(!cl)return;
+  const objs=cl.sostac.objetivos;
+  const cont=document.getElementById("obj-list");
+  const warn=document.getElementById("obj-warn");
+  warn.style.display=objs.length>=5?"block":"none";
+
+  if(!objs.length){
+    cont.innerHTML=`<div class="empty-hint">Sin objetivos aún — usa las sugerencias Telco de arriba o agrega uno manualmente.</div>`;
+    return;
+  }
+  cont.innerHTML="";
+  objs.forEach((o,i)=>{
+    const tc = o.tipo==="comercial"?"tc":o.tipo==="demanda"?"td":"tm";
+    const tcLabel = o.tipo==="comercial"?"Comercial":o.tipo==="demanda"?"Demanda":"Marca";
+    const d = document.createElement("div");
+    d.className="obj-card";
+    d.innerHTML=`
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="type-badge ${tc}">${tcLabel}</span>
+        <button class="btn-danger-sm obj-del" onclick="removeObj(${i})">✕</button>
+      </div>
+      <div class="fg"><label>Descripción del objetivo</label>
+        <input type="text" value="${esc(o.desc)}" oninput="updObj(${i},'desc',this.value)" placeholder="Describe el objetivo...">
+      </div>
+      <div class="fr3">
+        <div class="fg"><label>Métrica</label><input type="text" value="${esc(o.metrica)}" oninput="updObj(${i},'metrica',this.value)" placeholder="KPI clave"></div>
+        <div class="fg"><label>Línea base</label><input type="text" value="${esc(o.baseline)}" oninput="updObj(${i},'baseline',this.value)" placeholder="Valor actual"></div>
+        <div class="fg"><label>Meta</label><input type="text" value="${esc(o.meta)}" oninput="updObj(${i},'meta',this.value)" placeholder="Valor objetivo"></div>
+      </div>
+      <div class="fr3">
+        <div class="fg"><label>Horizonte</label><input type="text" value="${esc(o.horizonte)}" oninput="updObj(${i},'horizonte',this.value)" placeholder="Q2 2025 / Dic 2025"></div>
+        <div class="fg"><label>Responsable</label><input type="text" value="${esc(o.responsable)}" oninput="updObj(${i},'responsable',this.value)" placeholder="Cargo / nombre"></div>
+        <div class="fg"><label>Notas</label><input type="text" value="${esc(o.notas||'')}" oninput="updObj(${i},'notas',this.value)" placeholder="Notas adicionales"></div>
+      </div>`;
+    cont.appendChild(d);
+  });
+}
+
+function esc(s){return (s||"").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+
+function updObj(idx,field,val){
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.objetivos[idx][field]=val;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderOnePager();
+  updateProgress();
+  updateSectionDots();
+}
+
+function removeObj(idx){
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.objetivos.splice(idx,1);
+  renderObjectives();
+  renderOnePager();
+  updateProgress();
+  updateSectionDots();
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+}
+
+function addObj(prefill){
+  const cl=currentLine(); if(!cl)return;
+  if(cl.sostac.objetivos.length>=5){ notify("⚠ Máximo 5 objetivos permitidos"); return; }
+  cl.sostac.objetivos.push(prefill||{tipo:"comercial",desc:"",metrica:"",baseline:"",meta:"",horizonte:"",responsable:"",notas:""});
+  renderObjectives();
+  renderOnePager();
+  updateProgress();
+  updateSectionDots();
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+}
+
+// ── SUGGESTIONS ───────────────────────────────────────────────
+function setSugTab(tipo){ sugTab=tipo; document.querySelectorAll(".stab").forEach(t=>t.classList.toggle("active",t.dataset.tipo===tipo)); renderSuggestions(); }
+
+function renderSuggestions(){
+  const cl=currentLine(); if(!cl)return;
+  document.getElementById("sug-line-name").textContent=cl.name;
+  const sugs=SUGGESTIONS[cl.name]||{};
+  const list=sugs[sugTab]||[];
+  const cont=document.getElementById("sug-list");
+  const objs=cl.sostac.objetivos;
+  const full=objs.length>=5;
+  if(!list.length){
+    cont.innerHTML=`<div style="font-size:.75rem;color:var(--muted2);padding:8px 0">Sin sugerencias para este segmento/tipo. Usa el botón manual.</div>`;
+    return;
+  }
+  cont.innerHTML="";
+  list.forEach((sug,i)=>{
+    const already=objs.some(o=>o.desc===sug.desc);
+    const d=document.createElement("div");
+    d.className="sug-item";
+    d.innerHTML=`<div class="sug-item-txt">${sug.desc}</div><button class="btn-addsug" ${(full||already)?"disabled":""} onclick="addSuggestion(${i})">${already?"✓ Agregado":"+ Agregar"}</button>`;
+    cont.appendChild(d);
+  });
+}
+
+function addSuggestion(idx){
+  const cl=currentLine(); if(!cl)return;
+  if(cl.sostac.objetivos.length>=5){ notify("⚠ Máximo 5 objetivos"); return; }
+  const sugs=SUGGESTIONS[cl.name]||{};
+  const list=sugs[sugTab]||[];
+  const sug=list[idx];
+  if(!sug)return;
+  addObj({tipo:sugTab, desc:sug.desc, metrica:sug.metrica, baseline:sug.baseline, meta:sug.meta, horizonte:sug.horizonte, responsable:sug.responsable, notas:""});
+  renderSuggestions();
+  notify("Objetivo agregado desde plantilla Telco ✓");
+}
+
+// ── TÁCTICAS ──────────────────────────────────────────────────
+function renderTacticas(){
+  const cl=currentLine(); if(!cl)return;
+  const tac=cl.sostac.tacticas;
+  const cont=document.getElementById("tac-frentes");
+  cont.innerHTML="";
+  FRENTES.forEach(f=>{
+    const inits=tac[f.key]||[];
+    const fw=document.createElement("div");
+    fw.className="frente-wrap";
+    let initsHtml=inits.length?"":`<div class="empty-hint" style="font-size:.72rem">Sin iniciativas. Agrega la primera.</div>`;
+    inits.forEach((ini,i)=>{
+      const pc=ini.prioridad==="Alta"?"pa":ini.prioridad==="Media"?"pm":"pb";
+      initsHtml+=`<div class="tac-initiative">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">
+          <select style="width:auto;padding:3px 6px;font-size:.72rem" onchange="updTac('${f.key}',${i},'prioridad',this.value)">
+            <option ${ini.prioridad==="Alta"?"selected":""}>Alta</option>
+            <option ${ini.prioridad==="Media"?"selected":""}>Media</option>
+            <option ${ini.prioridad==="Baja"?"selected":""}>Baja</option>
+          </select>
+          <span class="prio-b ${pc}">${ini.prioridad}</span>
+          <button class="btn-danger-sm" style="margin-left:auto" onclick="removeTac('${f.key}',${i})">✕</button>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>Descripción</label><input type="text" value="${esc(ini.desc)}" oninput="updTac('${f.key}',${i},'desc',this.value)" placeholder="Descripción de la iniciativa…"></div>
+          <div class="fg"><label>Canal</label><input type="text" value="${esc(ini.canal)}" oninput="updTac('${f.key}',${i},'canal',this.value)" placeholder="LinkedIn Ads, Blog, Email…"></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>CTA</label><input type="text" value="${esc(ini.cta)}" oninput="updTac('${f.key}',${i},'cta',this.value)" placeholder="Solicita demo, Descarga guía…"></div>
+          <div class="fg"><label>Fecha objetivo</label><input type="text" value="${esc(ini.fecha)}" oninput="updTac('${f.key}',${i},'fecha',this.value)" placeholder="Q2 / Mayo 2025…"></div>
+        </div>
+      </div>`;
+    });
+    fw.innerHTML=`
+      <div class="frente-hdr">
+        <span class="frente-name">${f.label}</span>
+        <button class="btn btn-outline btn-xs" onclick="addTac('${f.key}')">+ Iniciativa</button>
+      </div>
+      <div class="frente-body">${initsHtml}</div>`;
+    cont.appendChild(fw);
+  });
+}
+
+function addTac(frente){
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.tacticas[frente].push({desc:"",canal:"",cta:"",prioridad:"Media",fecha:""});
+  renderTacticas(); updateProgress(); updateSectionDots();
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+}
+
+function removeTac(frente,idx){
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.tacticas[frente].splice(idx,1);
+  renderTacticas(); updateProgress(); updateSectionDots();
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderOnePager();
+}
+
+function updTac(frente,idx,field,val){
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.tacticas[frente][idx][field]=val;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderOnePager(); updateSectionDots();
+}
+
+// ── KPIs ──────────────────────────────────────────────────────
+function renderKPIs(){
+  const cl=currentLine(); if(!cl)return;
+  const kpis=cl.sostac.control;
+  const cont=document.getElementById("kpi-list");
+  cont.innerHTML="";
+  kpis.forEach((k,i)=>{
+    const d=document.createElement("div");
+    d.className="kpi-card";
+    d.innerHTML=`
+      <div class="kpi-name">${k.nombre}</div>
+      <div class="fr">
+        <div class="fg"><label>Definición operativa</label><input type="text" value="${esc(k.def)}" oninput="updKPI(${i},'def',this.value)" placeholder="Cómo se mide exactamente…"></div>
+        <div class="fg"><label>Fuente de datos</label><input type="text" value="${esc(k.fuente)}" oninput="updKPI(${i},'fuente',this.value)" placeholder="CRM, GA4, Finance…"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Meta</label><input type="text" value="${esc(k.meta)}" oninput="updKPI(${i},'meta',this.value)" placeholder="Valor objetivo…"></div>
+        <div class="fg"><label>Cadencia de revisión</label>
+          <select onchange="updKPI(${i},'cadencia',this.value)">
+            <option ${k.cadencia==="semanal"?"selected":""}>semanal</option>
+            <option ${k.cadencia==="mensual"?"selected":""}>mensual</option>
+            <option ${k.cadencia==="trimestral"?"selected":""}>trimestral</option>
+          </select>
+        </div>
+      </div>`;
+    cont.appendChild(d);
+  });
+}
+
+function updKPI(idx,field,val){
+  const cl=currentLine(); if(!cl)return;
+  cl.sostac.control[idx][field]=val;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderOnePager(); updateProgress(); updateSectionDots();
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────
+function updateProgress(){
+  const cl=currentLine(); if(!cl)return;
+  const s=cl.sostac;
+  const checks=[
+    !!s.situacion.tamano, !!s.situacion.posicion, !!s.situacion.competidores,
+    s.objetivos.length>0,
+    s.objetivos.some(o=>o.desc&&o.metrica&&o.meta),
+    !!s.estrategia.segmento, !!s.estrategia.propuesta,
+    Object.values(s.tacticas).some(t=>t.length>0),
+    !!s.accion.responsables.dem.nombre,
+    s.control.some(k=>!!k.meta),
+  ];
+  const done=checks.filter(Boolean).length;
+  const pct=Math.round(done/checks.length*100);
+  document.getElementById("prog-bar").style.width=pct+"%";
+  const pctEl=document.getElementById("prog-pct");
+  if(pctEl) pctEl.textContent=pct+"%";
+}
+
+function updateSectionDots(){
+  const cl=currentLine(); if(!cl)return;
+  const s=cl.sostac;
+  const scores={
+    s1:[!!s.situacion.tamano,!!s.situacion.posicion,!!s.situacion.competidores],
+    s2:[s.objetivos.length>0,s.objetivos.some(o=>!!o.meta)],
+    s3:[!!s.estrategia.segmento,!!s.estrategia.propuesta],
+    s4:[Object.values(s.tacticas).some(t=>t.length>0)],
+    s5:[!!s.accion.responsables.dem.nombre,!!s.accion.presupuesto.total],
+    s6:[s.control.some(k=>!!k.meta)],
+  };
+  Object.entries(scores).forEach(([sid,arr])=>{
+    const dot=document.getElementById("dot-"+sid);
+    const pctEl=document.getElementById("pct-"+sid);
+    if(!dot)return;
+    const done=arr.filter(Boolean).length;
+    const pct=Math.round(done/arr.length*100);
+    dot.className="status-dot "+(done===arr.length?"sdone":done>0?"spartial":"sempty");
+    if(pctEl) pctEl.textContent=pct+"%";
+  });
+}
+
+// ── LINE SWITCH ────────────────────────────────────────────────
+function switchLine(id){
+  state.currentId=id;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderAll();
+  notify("Línea: "+currentLine().name);
+}
+
+function addNewLine(){
+  const name=prompt("Nombre de la nueva línea de producto:","");
+  if(!name||!name.trim())return;
+  const nl=emptyLine(name.trim());
+  state.lines.push(nl);
+  state.currentId=nl.id;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderAll();
+}
+
+// ── LINE MODAL ─────────────────────────────────────────────────
+function openLineModal(){
+  renderLineModal();
+  document.getElementById("line-modal").style.display="flex";
+}
+function closeLineModal(e){
+  if(!e||e.target.id==="line-modal") document.getElementById("line-modal").style.display="none";
+}
+function renderLineModal(){
+  const cont=document.getElementById("modal-line-list");
+  cont.innerHTML="";
+  state.lines.forEach(l=>{
+    const d=document.createElement("div");
+    d.style.cssText="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)";
+    d.innerHTML=`
+      <span style="flex:1;font-size:.85rem;font-weight:500;font-family:var(--font-head);color:var(--text)">${l.name} ${l.id===state.currentId?'<span style="font-size:.65rem;background:var(--sky);color:#fff;padding:1px 6px;border-radius:10px;vertical-align:middle">Activa</span>':''}</span>
+      <button class="btn btn-outline btn-xs" onclick="switchLine('${l.id}');closeLineModal()">Seleccionar</button>
+      <button class="btn btn-outline btn-xs" onclick="renameLine('${l.id}')">Renombrar</button>
+      <button class="btn btn-outline btn-xs" onclick="duplicateLine('${l.id}')">Duplicar</button>
+      ${state.lines.length>1?`<button class="btn btn-xs" style="background:#fee2e2;color:#991b1b;border:none" onclick="deleteLine('${l.id}')">Eliminar</button>`:''}`;
+    cont.appendChild(d);
+  });
+}
+function addNewLineFromModal(){
+  const inp=document.getElementById("new-line-input");
+  const name=inp.value.trim();
+  if(!name)return;
+  const nl=emptyLine(name);
+  state.lines.push(nl);
+  state.currentId=nl.id;
+  inp.value="";
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderLineModal();
+  renderLineChips();
+  renderAll();
+  notify("Línea '"+name+"' creada ✓");
+}
+function renameLine(id){
+  const l=state.lines.find(x=>x.id===id); if(!l)return;
+  const n=prompt("Nuevo nombre:",l.name);
+  if(n&&n.trim()){ l.name=n.trim(); localStorage.setItem("sostac_v3",JSON.stringify(state)); renderAll(); renderLineModal(); }
+}
+function duplicateLine(id){
+  const l=state.lines.find(x=>x.id===id); if(!l)return;
+  const nl=JSON.parse(JSON.stringify(l));
+  nl.id="l_"+Date.now();
+  nl.name=l.name+" (copia)";
+  state.lines.push(nl);
+  state.currentId=nl.id;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderAll(); renderLineModal();
+  notify("Línea duplicada ✓");
+}
+function deleteLine(id){
+  if(!confirm("¿Eliminar esta línea y todos sus datos? Esta acción no se puede deshacer."))return;
+  state.lines=state.lines.filter(l=>l.id!==id);
+  if(state.currentId===id) state.currentId=state.lines[0]?.id||null;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderAll(); renderLineModal();
+  notify("Línea eliminada");
+}
+
+// ── ONE-PAGER RENDER ──────────────────────────────────────────
+function pv(text, fallback){
+  return text
+    ? `<span class="pv-v">${esc(text)}</span>`
+    : `<span class="pv-empty">${fallback||'—'}</span>`;
+}
+
+function buildOnePagerHTML(){
+  const cl=currentLine(); if(!cl)return"";
+  const s=cl.sostac;
+  const lineName=cl.name;
+
+  // Date formatting
+  const fecha=state.fecha||today();
+  let dateStr=fecha;
+  try{dateStr=new Date(fecha+"T12:00:00").toLocaleDateString("es-CL",{year:"numeric",month:"short",day:"numeric"});}catch(e){}
+
+  // Version
+  const ver=document.getElementById("inp-version")?.textContent||state.version||"v1.0";
+
+  // Active quarters
+  const qs=Object.entries(s.accion.timeline).filter(([,v])=>v).map(([k])=>k).join(" · ")||"—";
+
+  // Build objectives HTML
+  const objHTML = s.objetivos.length===0
+    ? `<span class="pv-empty">Sin objetivos agregados</span>`
+    : s.objetivos.map(o=>{
+        const color=o.tipo==="comercial"?"#1e6ef5":o.tipo==="demanda"?"#10b981":"#f59e0b";
+        return `<div class="pv-kv">
+          <span class="pv-k" style="color:${color}">${o.tipo.toUpperCase().slice(0,3)}</span>
+          <span class="pv-v">${esc(o.desc)||'Sin desc.'} ${o.meta?`→ <strong>${esc(o.meta)}</strong>`:""} ${o.horizonte?`(${esc(o.horizonte)})`:""}</span>
+        </div>`;
+      }).join("");
+
+  // Tactic HTML
+  const frontLabels={demanda:"Demanda",contenido:"Contenido",conversion:"Convert.",habilitacion:"Habilitac."};
+  const tacHTML=Object.entries(s.tacticas).map(([front,items])=>{
+    if(!items.length)return"";
+    return `<div class="pv-kv">
+      <span class="pv-k">${frontLabels[front]}</span>
+      <span class="pv-v">${items.slice(0,3).map(t=>esc(t.desc)||"Iniciativa").join(", ")}${items.length>3?" +más…":""}</span>
+    </div>`;
+  }).join("")||`<span class="pv-empty">Sin tácticas agregadas</span>`;
+
+  // Control HTML
+  const ctrlHTML = s.control.filter(k=>k.meta).map(k=>`
+    <div class="pv-kv">
+      <span class="pv-k">${esc(k.nombre)}</span>
+      <span class="pv-v">${esc(k.meta)} · <em style="font-size:.6rem;color:var(--muted2)">${esc(k.cadencia)}</em></span>
+    </div>`).join()||`<span class="pv-empty">Sin metas de KPI definidas</span>`;
+
+  const nivel={tecnico:"Técnico",ejecutivo:"Ejecutivo",educativo:"Educativo"}[s.estrategia.nivel]||"—";
+  const rol={core:"Core",crosssell:"Cross-sell",puerta:"Puerta de entrada"}[s.estrategia.rol]||"—";
+
+  const sections=[
+    {label:"Situación",icon:"S",cls:"psi-s",html:`
+      <div class="pv-kv"><span class="pv-k">Mercado</span>${pv(s.situacion.tamano)}</div>
+      <div class="pv-kv"><span class="pv-k">Posición</span>${pv(s.situacion.posicion)}</div>
+      <div class="pv-kv"><span class="pv-k">Competencia</span>${pv(s.situacion.competidores)}</div>
+      ${s.situacion.performance?`<div class="pv-kv"><span class="pv-k">Perf.</span>${pv(s.situacion.performance)}</div>`:""}
+    `},
+    {label:"Objetivos",icon:"O",cls:"psi-o",html:objHTML},
+    {label:"Estrategia",icon:"ST",cls:"psi-st",html:`
+      <div class="pv-kv"><span class="pv-k">Segmento</span>${pv(s.estrategia.segmento)}</div>
+      <div class="pv-kv"><span class="pv-k">Prop. Valor</span>${pv(s.estrategia.propuesta)}</div>
+      <div class="pv-kv"><span class="pv-k">Mensaje</span><span class="pv-v">${nivel} · ${rol}</span></div>
+    `},
+    {label:"Tácticas",icon:"T",cls:"psi-t",html:tacHTML},
+    {label:"Acción",icon:"A",cls:"psi-a",html:`
+      ${s.accion.presupuesto.total?`<div class="pv-kv"><span class="pv-k">Presupuesto</span><span class="pv-v" style="font-weight:700;color:var(--navy)">USD ${esc(s.accion.presupuesto.total)}</span></div>`:""}
+      <div class="pv-kv"><span class="pv-k">Demanda</span>${pv(s.accion.responsables.dem.nombre)}</div>
+      <div class="pv-kv"><span class="pv-k">Contenido</span>${pv(s.accion.responsables.con.nombre)}</div>
+      <div class="pv-kv"><span class="pv-k">Timeline</span><span class="pv-v">${qs}</span></div>
+    `},
+    {label:"Control",icon:"C",cls:"psi-c",html:ctrlHTML},
+  ];
+
+  const sectionsHTML=sections.map((sec,i)=>`
+    <div class="pv-section">
+      <div class="pv-section-head">
+        <div class="pv-section-icon ${sec.cls}">${sec.icon}</div>
+        <div class="pv-section-title">${sec.label}</div>
+      </div>
+      <div class="pv-content">${sec.html}</div>
+    </div>
+    ${i<sections.length-1?'<hr class="pv-divider">':''}
+  `).join("");
+
+  return`
+    <div id="preview-header">
+      <div class="pv-product-name">${esc(lineName)||'Línea de producto'}</div>
+      <div class="pv-meta-row">
+        <span class="pv-meta-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          ${dateStr}
+        </span>
+        <div class="pv-meta-divider"></div>
+        <span class="pv-meta-tag">${esc(ver)}</span>
+        <div class="pv-meta-divider"></div>
+        <span class="pv-meta-tag">SOSTAC Ejecutivo · Telco B2B</span>
+      </div>
+      <span class="pv-caption">One-Pager</span>
+    </div>
+    <div class="pv-body">${sectionsHTML}</div>
+  `;
+}
+
+function renderOnePager(){
+  const el=document.getElementById("preview-render");
+  if(el) el.innerHTML=buildOnePagerHTML();
+}
+
+// ── PRESENTATION ──────────────────────────────────────────────
+function openPresentation(){
+  const src=document.getElementById("preview-render");
+  const inner=document.getElementById("pres-inner");
+  inner.innerHTML=src?src.innerHTML:"";
+  document.getElementById("pres-ov").classList.add("open");
+  setTimeout(()=>{
+    const wrap=document.getElementById("pres-wrap");
+    const inn=document.getElementById("pres-inner");
+    const scaleX=wrap.offsetWidth/inn.scrollWidth;
+    const scaleY=wrap.offsetHeight/inn.scrollHeight;
+    const scale=Math.min(scaleX,scaleY,1);
+    inn.style.transform=`scale(${scale})`;
+    inn.style.width=(100/scale)+"%";
+    inn.style.height=(100/scale)+"%";
+  },60);
+}
+function closePresentation(){
+  document.getElementById("pres-ov").classList.remove("open");
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closePresentation();
+    closeVersions();
+  }
+});
+
+// ── EXPORT PNG ────────────────────────────────────────────────
+async function exportPNG(){
+  if(!window.html2canvas){ notify("Cargando html2canvas…"); return; }
+  notify("Generando PNG…");
+  const el=document.getElementById("preview-container");
+  try{
+    const canvas=await html2canvas(el,{
+      scale:3, useCORS:true, backgroundColor:"#ffffff",
+      width:el.offsetWidth, height:el.scrollHeight,
+      logging:false
+    });
+    const link=document.createElement("a");
+    link.download=`SOSTAC_${currentLine()?.name||"OnePager"}_${state.fecha||today()}.png`;
+    link.href=canvas.toDataURL("image/png",1.0);
+    link.click();
+    notify("PNG exportado a 3× resolución ✓");
+  }catch(e){notify("Error al exportar PNG"); console.error(e);}
+}
+
+// ── EXPORT PDF ────────────────────────────────────────────────
+async function exportPDF(){
+  if(!window.html2canvas||!window.jspdf){ notify("Cargando librerías…"); return; }
+  notify("Generando PDF…");
+  const el=document.getElementById("preview-container");
+  try{
+    const canvas=await html2canvas(el,{
+      scale:2, useCORS:true, backgroundColor:"#ffffff",
+      width:el.offsetWidth, height:el.scrollHeight, logging:false
+    });
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+    const pageW=pdf.internal.pageSize.getWidth();
+    const pageH=pdf.internal.pageSize.getHeight();
+    const imgAspect=canvas.width/canvas.height;
+    const pageAspect=pageW/pageH;
+    let iw=pageW, ih=pageW/imgAspect;
+    if(ih>pageH){ih=pageH;iw=pageH*imgAspect;}
+    const mx=(pageW-iw)/2, my=(pageH-ih)/2;
+    pdf.addImage(canvas.toDataURL("image/png",1.0),"PNG",mx,my,iw,ih);
+    pdf.save(`SOSTAC_${currentLine()?.name||"OnePager"}_${state.fecha||today()}.pdf`);
+    notify("PDF exportado ✓");
+  }catch(e){notify("Error al exportar PDF"); console.error(e);}
+}
+
+// ── JSON EXPORT / IMPORT ─────────────────────────────────────
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download=`SOSTAC_workspace_${state.fecha||today()}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  notify("JSON exportado ✓");
+}
+// importJSON is handled inline via label's file input
+function doImport(e){
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const parsed=JSON.parse(ev.target.result);
+      state={...state,...parsed};
+      localStorage.setItem("sostac_v3",JSON.stringify(state));
+      renderAll();
+      notify("Workspace importado ✓");
+    }catch(err){notify("Error: archivo JSON inválido"); console.error(err);}
+  };
+  reader.readAsText(file);
+  e.target.value="";
+}
+
+// ── HELP ─────────────────────────────────────────────────────
+function openHelp(){ document.getElementById("help-dr").classList.add("open"); }
+function closeHelp(){ document.getElementById("help-dr").classList.remove("open"); }
+
+// ── NOTIFY ───────────────────────────────────────────────────
+let notifT=null;
+function notify(msg){
+  const n=document.getElementById("notif");
+  n.textContent=msg; n.classList.add("show");
+  clearTimeout(notifT);
+  notifT=setTimeout(()=>n.classList.remove("show"),2400);
+}
+
+// ── HEADER EVENTS ────────────────────────────────────────────
+document.getElementById("inp-nombre").addEventListener("input",upd);
+document.getElementById("inp-fecha").addEventListener("input",upd);
+document.getElementById("inp-version").addEventListener("input",upd);
+
+// ── VERSIONS ─────────────────────────────────────────────────
+const VERSIONS_KEY = "sostac_versions_v1";
+const MAX_VERSIONS = 30;
+
+// Color palette for line dots in version cards
+const LINE_COLORS = [
+  {bg:"rgba(30,110,245,.12)",color:"#1e6ef5"},
+  {bg:"rgba(16,185,129,.12)",color:"#10b981"},
+  {bg:"rgba(245,158,11,.12)",color:"#d97706"},
+  {bg:"rgba(139,92,246,.12)",color:"#7c3aed"},
+  {bg:"rgba(239,68,68,.12)",color:"#ef4444"},
+  {bg:"rgba(14,165,233,.12)",color:"#0ea5e9"},
+  {bg:"rgba(236,72,153,.12)",color:"#ec4899"},
+  {bg:"rgba(20,184,166,.12)",color:"#14b8a6"},
+];
+function lineColor(name){
+  let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%LINE_COLORS.length;
+  return LINE_COLORS[Math.abs(h)%LINE_COLORS.length];
+}
+
+function loadVersions(){
+  try{return JSON.parse(localStorage.getItem(VERSIONS_KEY)||"[]");}
+  catch(e){return[];}
+}
+function persistVersions(vers){
+  localStorage.setItem(VERSIONS_KEY,JSON.stringify(vers));
+}
+
+function calcCompletionFromLine(line){
+  const s=line.sostac;
+  const checks=[
+    !!s.situacion.tamano,!!s.situacion.posicion,!!s.situacion.competidores,
+    s.objetivos.length>0,s.objetivos.some(o=>o.desc&&o.meta),
+    !!s.estrategia.segmento,!!s.estrategia.propuesta,
+    Object.values(s.tacticas).some(t=>t.length>0),
+    !!s.accion.responsables.dem.nombre,
+    s.control.some(k=>!!k.meta),
+  ];
+  return Math.round(checks.filter(Boolean).length/checks.length*100);
+}
+
+function saveVersion(){
+  const nameInp = document.getElementById("ver-name-inp");
+  const rawName = (nameInp.value||"").trim();
+  const cl = currentLine();
+  if(!cl){notify("Sin línea activa"); return;}
+
+  // Auto-name if blank
+  const now = new Date();
+  const ts = now.toLocaleDateString("es-CL",{day:"2-digit",month:"short"}) + " " +
+             now.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
+  const autoName = rawName || `${cl.name} · ${ts}`;
+
+  const completion = calcCompletionFromLine(cl);
+  const ver = {
+    id: "v_"+Date.now(),
+    name: autoName,
+    timestamp: now.toISOString(),
+    lineName: cl.name,
+    docName: state.nombre||"",
+    version: state.version||"v1.0",
+    fecha: state.fecha||"",
+    completion,
+    snapshot: JSON.parse(JSON.stringify(state)), // deep clone
+  };
+
+  const vers = loadVersions();
+  vers.unshift(ver);
+  if(vers.length>MAX_VERSIONS) vers.length=MAX_VERSIONS;
+  persistVersions(vers);
+
+  nameInp.value="";
+  renderVersionList();
+  updateVerCountBadge();
+  notify(`Versión "${autoName}" guardada ✓`);
+}
+
+function restoreVersion(id){
+  const vers=loadVersions();
+  const ver=vers.find(v=>v.id===id);
+  if(!ver)return;
+  const lineName=ver.lineName;
+  const msg=`¿Restaurar versión "${ver.name}"?\n\nEsto reemplazará el workspace completo. El estado actual se guardará automáticamente como versión de respaldo.`;
+  if(!confirm(msg))return;
+
+  // Auto-backup current state before restoring
+  const cl=currentLine();
+  if(cl){
+    const now=new Date();
+    const ts=now.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
+    const backup={
+      id:"v_bkp_"+Date.now(),
+      name:`⚡ Auto-backup antes de restaurar · ${ts}`,
+      timestamp:now.toISOString(),
+      lineName:cl.name,
+      docName:state.nombre||"",
+      version:state.version||"",
+      fecha:state.fecha||"",
+      completion:calcCompletionFromLine(cl),
+      snapshot:JSON.parse(JSON.stringify(state)),
+    };
+    vers.unshift(backup);
+    if(vers.length>MAX_VERSIONS)vers.length=MAX_VERSIONS;
+    persistVersions(vers);
+  }
+
+  // Restore snapshot
+  state=JSON.parse(JSON.stringify(ver.snapshot));
+  // Try to switch to the matching line name
+  const matchLine=state.lines?.find(l=>l.name===lineName);
+  if(matchLine) state.currentId=matchLine.id;
+  localStorage.setItem("sostac_v3",JSON.stringify(state));
+  renderAll();
+  renderVersionList();
+  updateVerCountBadge();
+  notify(`Versión "${ver.name}" restaurada ✓`);
+}
+
+function deleteVersion(id){
+  const vers=loadVersions();
+  const ver=vers.find(v=>v.id===id);
+  if(!ver||!confirm(`¿Eliminar versión "${ver.name}"?`))return;
+  const filtered=vers.filter(v=>v.id!==id);
+  persistVersions(filtered);
+  renderVersionList();
+  updateVerCountBadge();
+  notify("Versión eliminada");
+}
+
+function openVersions(){
+  upd(); // sync state first
+  renderVersionList();
+  document.getElementById("versions-dr").classList.add("open");
+  setTimeout(()=>document.getElementById("ver-name-inp")?.focus(),200);
+}
+function closeVersions(){
+  document.getElementById("versions-dr").classList.remove("open");
+}
+
+function updateVerCountBadge(){
+  const vers=loadVersions();
+  const badge=document.getElementById("ver-count-badge");
+  if(!badge)return;
+  if(vers.length>0){badge.textContent=vers.length;badge.style.display="inline";}
+  else badge.style.display="none";
+}
+
+function renderVersionList(){
+  const vers=loadVersions();
+  const body=document.getElementById("ver-list-body");
+  if(!body)return;
+
+  if(!vers.length){
+    body.innerHTML=`<div class="vdr-empty">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Sin versiones guardadas aún.<br>
+      Escribe un nombre arriba y haz clic en <strong>Guardar</strong> para crear el primer snapshot.
+    </div>`;
+    return;
+  }
+
+  body.innerHTML=`<div class="vdr-count">${vers.length} versión${vers.length!==1?"es":""} guardada${vers.length!==1?"s":""}</div>`;
+
+  vers.forEach((ver,idx)=>{
+    const cl=currentLine();
+    const isCurrent = false; // We don't track "active" version
+    const c=lineColor(ver.lineName||"");
+    const progColor = ver.completion>=80?var_("green"):ver.completion>=40?var_("gold"):var_("muted2");
+    const initials=(ver.lineName||"?").slice(0,2).toUpperCase();
+    const dateStr=formatVerDate(ver.timestamp);
+
+    // Summary pills
+    const snap=ver.snapshot;
+    const matchLine=snap?.lines?.find(l=>l.name===ver.lineName)||snap?.lines?.[0];
+    const pills=[];
+    if(matchLine){
+      const s2=matchLine.sostac;
+      if(s2?.objetivos?.length) pills.push(`${s2.objetivos.length} obj.`);
+      const tacCount=Object.values(s2?.tacticas||{}).flat().length;
+      if(tacCount) pills.push(`${tacCount} táctica${tacCount!==1?"s":""}`);
+      if(s2?.control?.some(k=>k.meta)) pills.push("KPIs ✓");
+      if(snap?.lines?.length>1) pills.push(`${snap.lines.length} líneas`);
+    }
+
+    const card=document.createElement("div");
+    card.className="vcard"+(isCurrent?" is-current":"");
+    card.innerHTML=`
+      <div class="vc-top">
+        <div class="vc-line-dot" style="background:${c.bg};color:${c.color}">${initials}</div>
+        <div class="vc-info">
+          <div class="vc-name" title="${esc(ver.name)}">${esc(ver.name)}</div>
+          <div class="vc-meta">
+            <span>${esc(ver.lineName||"—")}</span>
+            <span class="vc-meta-sep"></span>
+            <span>${dateStr}</span>
+            ${ver.docName?`<span class="vc-meta-sep"></span><span>${esc(ver.docName)}</span>`:""}
+          </div>
+        </div>
+      </div>
+      ${pills.length?`<div class="vc-pills">${pills.map(p=>`<span class="vc-pill">${p}</span>`).join("")}</div>`:""}
+      <div class="vc-prog">
+        <div class="vc-prog-bar" style="width:${ver.completion}%;background:${progColor}"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+        <span style="font-size:.67rem;color:var(--muted2);font-family:var(--font-head)">Completitud: <strong style="color:${progColor}">${ver.completion}%</strong></span>
+        <span style="font-size:.65rem;color:var(--muted2)">${esc(ver.version||"")}</span>
+      </div>
+      <div class="vc-actions">
+        <button class="btn-restore" onclick="restoreVersion('${ver.id}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+          Restaurar esta versión
+        </button>
+        <button class="btn-del-ver" onclick="deleteVersion('${ver.id}')" title="Eliminar">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        </button>
+      </div>`;
+    body.appendChild(card);
+  });
+}
+
+function var_(name){
+  // get CSS variable value for inline styles (approximation)
+  const map={green:"#10b981",gold:"#f59e0b",muted2:"#94a3b8",accent:"#1e6ef5"};
+  return map[name]||"#94a3b8";
+}
+
+function formatVerDate(iso){
+  if(!iso)return"—";
+  try{
+    const d=new Date(iso);
+    const now=new Date();
+    const diff=now-d;
+    if(diff<60000)return"hace un momento";
+    if(diff<3600000)return`hace ${Math.round(diff/60000)} min`;
+    if(diff<86400000)return`hace ${Math.round(diff/3600000)} h`;
+    const days=Math.round(diff/86400000);
+    if(days<7)return`hace ${days} día${days!==1?"s":""}`;
+    return d.toLocaleDateString("es-CL",{day:"2-digit",month:"short",year:"numeric"})+" "+
+           d.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){return iso.slice(0,10);}
+}
+
+
+setInterval(()=>{ if(checkSession()) localStorage.setItem("sostac_v3",JSON.stringify(state)); },30000);
+
+// ══════════════════════════════════════════════════════════════
+//  AUTH — LOGIN
+// ══════════════════════════════════════════════════════════════
+const AUTH_KEY = "sostac_auth_session";
+const CRED_USER = atob("QW50ZWw=");
+const CRED_PASS = atob("QW50ZWxFbXByZXNhczIwMjYh");
+
+function checkSession(){
+  return sessionStorage.getItem(AUTH_KEY) === "1";
+}
+
+function doLogin(){
+  const user = (document.getElementById("login-user").value||"").trim();
+  const pass = document.getElementById("login-pass").value||"";
+  const errEl  = document.getElementById("login-error");
+  const errMsg = document.getElementById("login-error-msg");
+  const btn    = document.getElementById("login-btn");
+  const btnTxt = document.getElementById("login-btn-txt");
+  const spinner= document.getElementById("login-spinner");
+
+  errEl.classList.remove("show");
+  document.getElementById("login-user").classList.remove("error");
+  document.getElementById("login-pass").classList.remove("error");
+
+  btn.disabled = true;
+  spinner.style.display = "block";
+  btnTxt.textContent = "Verificando…";
+
+  setTimeout(()=>{
+    if(user === CRED_USER && pass === CRED_PASS){
+      sessionStorage.setItem(AUTH_KEY,"1");
+      const screen = document.getElementById("login-screen");
+      screen.classList.add("hidden");
+      // Boot the app
+      loadState();
+      renderAll();
+      document.getElementById("card-s1")?.classList.add("open");
+      document.getElementById("card-s2")?.classList.add("open");
+    } else {
+      errMsg.textContent = !user
+        ? "El campo usuario es obligatorio."
+        : !pass
+        ? "El campo contraseña es obligatorio."
+        : "Usuario o contraseña incorrectos. Verifica tus datos.";
+      errEl.classList.add("show");
+      document.getElementById("login-user").classList.add("error");
+      document.getElementById("login-pass").classList.add("error");
+      btn.disabled = false;
+      spinner.style.display = "none";
+      btnTxt.textContent = "Ingresar";
+      if(user) document.getElementById("login-pass").focus();
+      else document.getElementById("login-user").focus();
+    }
+  }, 480);
+}
+
+function togglePassVis(){
+  const inp  = document.getElementById("login-pass");
+  const icon = document.getElementById("eye-icon");
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  icon.innerHTML = show
+    ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" stroke="currentColor" stroke-width="2" fill="none"/><line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2"/>`
+    : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>`;
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+window.addEventListener("DOMContentLoaded",()=>{
+  if(checkSession()){
+    // Already authenticated — hide login and boot app directly
+    document.getElementById("login-screen").classList.add("hidden");
+    loadState();
+    renderAll();
+    document.getElementById("card-s1")?.classList.add("open");
+    document.getElementById("card-s2")?.classList.add("open");
+  } else {
+    // Show login, focus user field
+    document.getElementById("login-user")?.focus();
+  }
+});
+</script>
+</body>
+</html>
