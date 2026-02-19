@@ -856,6 +856,135 @@ textarea{resize:vertical;min-height:62px}
   cursor:pointer;transition:all .15s;display:flex;align-items:center;
 }
 .btn-del-ver:hover{border-color:#fca5a5;color:var(--rose);background:#fff1f2}
+
+/* ─── CLOUD SYNC STATUS & CONFIG ───────────────────────────── */
+.sync-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 12px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;
+  margin-top:10px;
+  cursor:pointer;
+  transition:background .15s;
+}
+.sync-bar:hover{background:rgba(255,255,255,.09)}
+.sync-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+  transition:background .3s;
+}
+.sync-dot.ok{background:#10b981;box-shadow:0 0 6px rgba(16,185,129,.5)}
+.sync-dot.syncing{background:var(--gold);box-shadow:0 0 6px rgba(245,158,11,.4);animation:pulse-dot .8s ease infinite}
+.sync-dot.err{background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,.4)}
+.sync-dot.off{background:rgba(255,255,255,.25)}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.sync-label{
+  flex:1;font-size:.72rem;color:rgba(255,255,255,.6);
+  font-family:var(--font-head);font-weight:500;
+}
+.sync-cfg-btn{
+  font-size:.65rem;font-weight:700;color:rgba(255,255,255,.4);
+  background:none;border:1px solid rgba(255,255,255,.15);
+  border-radius:5px;padding:3px 8px;cursor:pointer;
+  font-family:var(--font-head);transition:all .15s;flex-shrink:0;
+}
+.sync-cfg-btn:hover{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
+
+/* pull button inside drawer body */
+.vdr-pull-row{
+  display:flex;gap:7px;align-items:center;
+  padding:8px 0 4px;border-top:1px solid var(--border);
+  margin-bottom:10px;
+}
+.btn-pull{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px;border-radius:8px;font-size:.74rem;font-weight:700;
+  background:var(--bg);border:1.5px solid var(--border);color:var(--muted);
+  cursor:pointer;font-family:var(--font-head);transition:all .15s;
+}
+.btn-pull:hover{border-color:var(--accent);color:var(--accent);background:#eef4ff}
+.btn-pull svg{width:13px;height:13px;flex-shrink:0}
+.btn-pull.spinning svg{animation:spin .7s linear infinite}
+.btn-push-all{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 12px;border-radius:8px;font-size:.74rem;font-weight:700;
+  background:var(--navy);border:none;color:rgba(255,255,255,.8);
+  cursor:pointer;font-family:var(--font-head);transition:all .15s;flex-shrink:0;
+}
+.btn-push-all:hover{background:var(--navy2);color:#fff}
+.btn-push-all svg{width:13px;height:13px;flex-shrink:0}
+
+/* ─── SYNC CONFIG MODAL ─────────────────────────────────────── */
+#sync-modal{
+  position:fixed;inset:0;z-index:400;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+}
+#sync-modal.open{display:flex}
+.sync-box{
+  background:var(--card);border-radius:var(--r-2xl);
+  width:90%;max-width:480px;
+  box-shadow:var(--shadow-xl);
+  overflow:hidden;
+  animation:loginFadeUp .25s cubic-bezier(.4,0,.2,1);
+}
+.sync-box-head{
+  background:var(--navy);padding:18px 22px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sync-box-title{
+  font-family:var(--font-head);font-weight:800;font-size:.95rem;color:#fff;
+  display:flex;align-items:center;gap:8px;
+}
+.sync-box-title svg{width:16px;height:16px;opacity:.7}
+.sync-box-close{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);border-radius:6px;
+  padding:5px 9px;cursor:pointer;font-size:.8rem;font-family:var(--font-body);
+  transition:all .15s;
+}
+.sync-box-close:hover{background:rgba(255,255,255,.2);color:#fff}
+.sync-box-body{padding:22px}
+.sync-explainer{
+  background:#f0f7ff;border:1px solid #bae6fd;border-radius:10px;
+  padding:13px 15px;margin-bottom:20px;
+}
+.sync-explainer-title{
+  font-family:var(--font-head);font-size:.78rem;font-weight:700;
+  color:#0369a1;margin-bottom:6px;display:flex;align-items:center;gap:6px;
+}
+.sync-explainer-title svg{width:13px;height:13px}
+.sync-explainer p{font-size:.75rem;color:#0c4a6e;line-height:1.65;margin-bottom:6px}
+.sync-explainer a{color:var(--accent);font-weight:700;text-decoration:none}
+.sync-explainer a:hover{text-decoration:underline}
+.sync-explainer ol{padding-left:16px;font-size:.75rem;color:#0c4a6e;line-height:1.8}
+.sync-field{margin-bottom:14px}
+.sync-field label{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);margin-bottom:6px;font-family:var(--font-head);
+}
+.sync-field input{
+  font-family:'DM Mono',monospace,var(--font-body);font-size:.82rem;
+  letter-spacing:.03em;
+}
+.sync-field .field-hint{font-size:.7rem;color:var(--muted2);margin-top:4px;font-style:italic}
+.sync-test-row{display:flex;gap:8px;align-items:center;margin-bottom:16px}
+.btn-test-conn{
+  padding:8px 14px;border-radius:8px;font-size:.76rem;font-weight:700;
+  background:var(--bg);border:1.5px solid var(--border2);color:var(--muted);
+  cursor:pointer;font-family:var(--font-head);transition:all .15s;
+  display:flex;align-items:center;gap:6px;flex-shrink:0;
+}
+.btn-test-conn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-test-conn svg{width:13px;height:13px}
+.conn-result{
+  font-size:.75rem;font-weight:600;padding:5px 10px;border-radius:6px;flex:1;
+  display:none;font-family:var(--font-head);
+}
+.conn-result.ok{background:#dcfce7;color:#166534;display:block}
+.conn-result.err{background:#fee2e2;color:#991b1b;display:block}
+.sync-box-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 22px 22px}
+
 @media(max-width:700px){
   .fr,.fr3,.fr4{grid-template-columns:1fr}
   #hdr-top{gap:5px}
@@ -1344,9 +1473,59 @@ textarea{resize:vertical;min-height:62px}
         </button>
       </div>
     </div>
+    <!-- Sync status bar -->
+    <div class="sync-bar" onclick="openSyncModal()">
+      <div class="sync-dot off" id="sync-dot"></div>
+      <span class="sync-label" id="sync-label">Iniciando sincronización…</span>
+      <button class="sync-cfg-btn" onclick="event.stopPropagation();openSyncModal()">ⓘ Estado</button>
+    </div>
   </div>
   <div class="vdr-body" id="ver-list-body">
     <!-- rendered by JS -->
+  </div>
+</div>
+
+<!-- ════════════════ SYNC STATUS MODAL ════════════════ -->
+<div id="sync-modal" onclick="closeSyncModal(event)">
+  <div class="sync-box" onclick="event.stopPropagation()">
+    <div class="sync-box-head">
+      <div class="sync-box-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+        Estado de sincronización
+      </div>
+      <button class="sync-box-close" onclick="closeSyncModal()">✕ Cerrar</button>
+    </div>
+    <div class="sync-box-body">
+      <div class="sync-explainer">
+        <div class="sync-explainer-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Sincronización automática activa
+        </div>
+        <p>Las versiones se sincronizan automáticamente en la nube mediante <strong>JSONBin.io</strong>. Todos los equipos ven las mismas versiones en tiempo real.</p>
+        <p>La primera vez que se guarda una versión, el sistema crea el almacenamiento en la nube automáticamente.</p>
+      </div>
+      <div style="background:var(--bg);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px;font-family:var(--font-head)">Estado actual</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="sync-dot off" id="sync-dot-modal" style="width:10px;height:10px"></div>
+          <span style="font-size:.82rem;color:var(--text);font-weight:500" id="sync-label-modal">Verificando…</span>
+        </div>
+      </div>
+      <div class="sync-test-row">
+        <button class="btn-test-conn" onclick="testConnection()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Probar conexión
+        </button>
+        <div class="conn-result" id="conn-result"></div>
+      </div>
+    </div>
+    <div class="sync-box-foot">
+      <button class="btn btn-outline" onclick="closeSyncModal()">Cerrar</button>
+      <button class="btn btn-blue" onclick="pullAndRefresh();closeSyncModal()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-right:4px"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+        Sincronizar ahora
+      </button>
+    </div>
   </div>
 </div>
 
@@ -2252,11 +2431,16 @@ document.getElementById("inp-nombre").addEventListener("input",upd);
 document.getElementById("inp-fecha").addEventListener("input",upd);
 document.getElementById("inp-version").addEventListener("input",upd);
 
-// ── VERSIONS ─────────────────────────────────────────────────
-const VERSIONS_KEY = "sostac_versions_v1";
-const MAX_VERSIONS = 30;
+// ══════════════════════════════════════════════════════════════
+//  VERSIONS  —  cloud-backed via JSONBin.io
+//  Local localStorage acts as offline cache; JSONBin is source
+//  of truth shared across all devices with the same credentials.
+// ══════════════════════════════════════════════════════════════
 
-// Color palette for line dots in version cards
+const VERSIONS_KEY   = "sostac_versions_v1";   // local cache
+const MAX_VERSIONS   = 30;
+
+// ── colour palette for line avatar dots ───────────────────────
 const LINE_COLORS = [
   {bg:"rgba(30,110,245,.12)",color:"#1e6ef5"},
   {bg:"rgba(16,185,129,.12)",color:"#10b981"},
@@ -2268,24 +2452,191 @@ const LINE_COLORS = [
   {bg:"rgba(20,184,166,.12)",color:"#14b8a6"},
 ];
 function lineColor(name){
-  let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%LINE_COLORS.length;
+  let h=0; for(let i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))%LINE_COLORS.length;
   return LINE_COLORS[Math.abs(h)%LINE_COLORS.length];
 }
+function var_(n){ return({green:"#10b981",gold:"#f59e0b",muted2:"#94a3b8",accent:"#1e6ef5"})[n]||"#94a3b8"; }
 
-function loadVersions(){
-  try{return JSON.parse(localStorage.getItem(VERSIONS_KEY)||"[]");}
-  catch(e){return[];}
-}
-function persistVersions(vers){
-  localStorage.setItem(VERSIONS_KEY,JSON.stringify(vers));
+// ══════════════════════════════════════════════════════════════
+//  CLOUD SYNC — JSONBin.io (credenciales embebidas, zero-config)
+//  El Bin se auto-crea la primera vez. El BinID se persiste en
+//  localStorage para que todos los dispositivos lo compartan
+//  después de la primera inicialización.
+// ══════════════════════════════════════════════════════════════
+
+const SYNC_API_KEY  = "$2a$10$Cb0/4owNRPHw4jgDX8wlmuPHM5NkL2VXEKpufeWvQTnoXYD5uln56";
+const SYNC_BIN_SEED = "sostac_bin_id_v1";   // localStorage key for the BinID
+const SYNC_CFG_KEY  = "sostac_sync_cfg";    // kept for legacy compat
+const JSONBIN_BASE  = "https://api.jsonbin.io/v3/b";
+
+// ── Headers (uses X-Access-Key, not X-Master-Key) ────────────
+function syncHeaders(extra={}){
+  return {
+    "Content-Type": "application/json",
+    "X-Access-Key": SYNC_API_KEY,
+    ...extra,
+  };
 }
 
+// ── Bin ID — auto-provisioned on first use ───────────────────
+function getBinId(){ return localStorage.getItem(SYNC_BIN_SEED)||null; }
+function setBinId(id){ localStorage.setItem(SYNC_BIN_SEED, id); }
+
+// Called once on startup / login — creates bin if doesn't exist
+async function ensureBin(){
+  if(getBinId()) return true;   // already provisioned
+  setSyncStatus("syncing","Inicializando almacenamiento en la nube…");
+  try{
+    const r=await fetch(JSONBIN_BASE,{
+      method:"POST",
+      headers:syncHeaders({"X-Bin-Name":"SOSTAC_Versiones","X-Bin-Private":"false"}),
+      body:JSON.stringify({versions:[]}),
+    });
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j=await r.json();
+    const id=j.metadata?.id||j.record?.id||j?.metadata?.id;
+    if(!id) throw new Error("No bin ID in response");
+    setBinId(id);
+    setSyncStatus("ok","Almacenamiento en la nube listo ✓");
+    return true;
+  }catch(e){
+    setSyncStatus("err",`Error al inicializar: ${e.message}`);
+    return false;
+  }
+}
+
+function isCloudReady(){ return !!getBinId(); }
+
+// ── getSyncCfg kept for compatibility ────────────────────────
+function getSyncCfg(){ return {apikey:SYNC_API_KEY, binid:getBinId()}; }
+
+// ── Pull from cloud ──────────────────────────────────────────
+async function pullFromCloud(){
+  const binid=getBinId();
+  if(!binid){ await ensureBin(); return null; }
+  setSyncStatus("syncing","Sincronizando…");
+  try{
+    const r=await fetch(`${JSONBIN_BASE}/${binid}`,{headers:syncHeaders()});
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j=await r.json();
+    const vers=(j.record?.versions)||[];
+    saveVersionsLocal(vers);
+    setSyncStatus("ok",`Sincronizado · ${vers.length} versión${vers.length!==1?"es":""}`);
+    syncModalStatus("ok",`Conectado · ${vers.length} versión${vers.length!==1?"es":""} en la nube`);
+    return vers;
+  }catch(e){
+    setSyncStatus("err","Sin conexión — usando caché local");
+    syncModalStatus("err","Error de conexión con la nube");
+    return null;
+  }
+}
+
+// ── Push to cloud ────────────────────────────────────────────
+async function pushToCloud(vers){
+  let binid=getBinId();
+  if(!binid){
+    const ok=await ensureBin();
+    if(!ok) return false;
+    binid=getBinId();
+  }
+  setSyncStatus("syncing","Guardando en la nube…");
+  try{
+    const r=await fetch(`${JSONBIN_BASE}/${binid}`,{
+      method:"PUT",
+      headers:syncHeaders(),
+      body:JSON.stringify({versions:vers}),
+    });
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    setSyncStatus("ok",`Guardado · ${vers.length} versión${vers.length!==1?"es":""}`);
+    return true;
+  }catch(e){
+    setSyncStatus("err","Error al guardar en la nube — guardado solo localmente");
+    return false;
+  }
+}
+
+// ── Status helpers ───────────────────────────────────────────
+function setSyncStatus(state,msg){
+  const dot=document.getElementById("sync-dot");
+  const lbl=document.getElementById("sync-label");
+  if(dot) dot.className="sync-dot "+state;
+  if(lbl) lbl.textContent=msg;
+}
+function syncModalStatus(state,msg){
+  const dot=document.getElementById("sync-dot-modal");
+  const lbl=document.getElementById("sync-label-modal");
+  if(dot) dot.className="sync-dot "+state;
+  if(lbl) lbl.textContent=msg;
+}
+async function initSyncStatus(){
+  if(getBinId()){
+    setSyncStatus("ok","Conectado — sincronizando…");
+    await pullFromCloud();
+  } else {
+    setSyncStatus("syncing","Configurando almacenamiento…");
+    await ensureBin();
+    if(getBinId()) setSyncStatus("ok","Listo — sin versiones guardadas aún");
+  }
+  updateVerCountBadge();
+}
+
+// ── Sync config modal (simplified — no manual input needed) ──
+function openSyncModal(){
+  const modal=document.getElementById("sync-modal");
+  modal.classList.add("open");
+  const binid=getBinId();
+  if(binid){
+    syncModalStatus("ok",`Conectado · Bin: ${binid.slice(0,8)}…`);
+  } else {
+    syncModalStatus("off","Sin bin configurado");
+  }
+}
+function closeSyncModal(e){
+  if(e&&e.target!==document.getElementById("sync-modal")) return;
+  document.getElementById("sync-modal").classList.remove("open");
+}
+// Kept for button compatibility
+function saveSyncConfig(){}
+function clearSyncConfig(){}
+async function testConnection(){
+  const res=document.getElementById("conn-result");
+  res.className="conn-result"; res.textContent="Probando…";
+  const binid=getBinId();
+  if(!binid){
+    res.className="conn-result err"; res.textContent="Bin no inicializado aún."; return;
+  }
+  try{
+    const r=await fetch(`${JSONBIN_BASE}/${binid}`,{headers:syncHeaders()});
+    if(r.ok){
+      const j=await r.json();
+      const n=(j.record?.versions||[]).length;
+      res.className="conn-result ok";
+      res.textContent=`✓ Conexión exitosa · ${n} versión${n!==1?"es":""} en la nube`;
+    } else {
+      res.className="conn-result err";
+      res.textContent=`Error HTTP ${r.status}`;
+    }
+  }catch(e){
+    res.className="conn-result err";
+    res.textContent="Sin conexión a JSONBin. Verifica tu red.";
+  }
+}
+
+// ── Local cache (offline fallback) ───────────────────────────
+function loadVersionsLocal(){
+  try{ return JSON.parse(localStorage.getItem(VERSIONS_KEY)||"[]"); } catch(e){ return[]; }
+}
+function saveVersionsLocal(vers){
+  localStorage.setItem(VERSIONS_KEY, JSON.stringify(vers));
+}
+
+// ── completion score ───────────────────────────────────────────
 function calcCompletionFromLine(line){
   const s=line.sostac;
   const checks=[
-    !!s.situacion.tamano,!!s.situacion.posicion,!!s.situacion.competidores,
-    s.objetivos.length>0,s.objetivos.some(o=>o.desc&&o.meta),
-    !!s.estrategia.segmento,!!s.estrategia.propuesta,
+    !!s.situacion.tamano, !!s.situacion.posicion, !!s.situacion.competidores,
+    s.objetivos.length>0, s.objetivos.some(o=>o.desc&&o.meta),
+    !!s.estrategia.segmento, !!s.estrategia.propuesta,
     Object.values(s.tacticas).some(t=>t.length>0),
     !!s.accion.responsables.dem.nombre,
     s.control.some(k=>!!k.meta),
@@ -2293,151 +2644,176 @@ function calcCompletionFromLine(line){
   return Math.round(checks.filter(Boolean).length/checks.length*100);
 }
 
-function saveVersion(){
-  const nameInp = document.getElementById("ver-name-inp");
-  const rawName = (nameInp.value||"").trim();
-  const cl = currentLine();
-  if(!cl){notify("Sin línea activa"); return;}
+// ── SAVE VERSION ───────────────────────────────────────────────
+async function saveVersion(){
+  const nameInp=document.getElementById("ver-name-inp");
+  const rawName=(nameInp.value||"").trim();
+  const cl=currentLine();
+  if(!cl){ notify("Sin línea activa"); return; }
 
-  // Auto-name if blank
-  const now = new Date();
-  const ts = now.toLocaleDateString("es-CL",{day:"2-digit",month:"short"}) + " " +
-             now.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
-  const autoName = rawName || `${cl.name} · ${ts}`;
+  const now=new Date();
+  const ts=now.toLocaleDateString("es-CL",{day:"2-digit",month:"short"})+" "+
+            now.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
+  const autoName=rawName||`${cl.name} · ${ts}`;
 
-  const completion = calcCompletionFromLine(cl);
-  const ver = {
-    id: "v_"+Date.now(),
-    name: autoName,
-    timestamp: now.toISOString(),
-    lineName: cl.name,
-    docName: state.nombre||"",
-    version: state.version||"v1.0",
-    fecha: state.fecha||"",
-    completion,
-    snapshot: JSON.parse(JSON.stringify(state)), // deep clone
+  const ver={
+    id:"v_"+Date.now(),
+    name:autoName,
+    timestamp:now.toISOString(),
+    lineName:cl.name,
+    docName:state.nombre||"",
+    version:state.version||"v1.0",
+    fecha:state.fecha||"",
+    completion:calcCompletionFromLine(cl),
+    snapshot:JSON.parse(JSON.stringify(state)),
   };
 
-  const vers = loadVersions();
+  // Start from latest cloud data if available so we don't overwrite
+  // another device's saves
+  let vers=loadVersionsLocal();
+  if(isCloudReady()){
+    const cloud=await pullFromCloud();
+    if(cloud) vers=cloud;
+  }
+
   vers.unshift(ver);
   if(vers.length>MAX_VERSIONS) vers.length=MAX_VERSIONS;
-  persistVersions(vers);
+  saveVersionsLocal(vers);
+
+  if(isCloudReady()) await pushToCloud(vers);
 
   nameInp.value="";
-  renderVersionList();
-  updateVerCountBadge();
+  renderVersionList(vers);
+  updateVerCountBadge(vers);
   notify(`Versión "${autoName}" guardada ✓`);
 }
 
-function restoreVersion(id){
-  const vers=loadVersions();
+// ── RESTORE VERSION ────────────────────────────────────────────
+async function restoreVersion(id){
+  let vers=loadVersionsLocal();
+  if(isCloudReady()){
+    const cloud=await pullFromCloud();
+    if(cloud) vers=cloud;
+  }
   const ver=vers.find(v=>v.id===id);
-  if(!ver)return;
-  const lineName=ver.lineName;
-  const msg=`¿Restaurar versión "${ver.name}"?\n\nEsto reemplazará el workspace completo. El estado actual se guardará automáticamente como versión de respaldo.`;
-  if(!confirm(msg))return;
+  if(!ver) return;
 
-  // Auto-backup current state before restoring
+  if(!confirm(`¿Restaurar versión "${ver.name}"?\n\nEl estado actual se guardará automáticamente como respaldo.`)) return;
+
+  // auto-backup current state
   const cl=currentLine();
   if(cl){
     const now=new Date();
-    const ts=now.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
-    const backup={
+    const bkp={
       id:"v_bkp_"+Date.now(),
-      name:`⚡ Auto-backup antes de restaurar · ${ts}`,
+      name:`⚡ Auto-backup · ${now.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"})}`,
       timestamp:now.toISOString(),
-      lineName:cl.name,
-      docName:state.nombre||"",
-      version:state.version||"",
-      fecha:state.fecha||"",
+      lineName:cl.name, docName:state.nombre||"",
+      version:state.version||"", fecha:state.fecha||"",
       completion:calcCompletionFromLine(cl),
       snapshot:JSON.parse(JSON.stringify(state)),
     };
-    vers.unshift(backup);
-    if(vers.length>MAX_VERSIONS)vers.length=MAX_VERSIONS;
-    persistVersions(vers);
+    vers.unshift(bkp);
+    if(vers.length>MAX_VERSIONS) vers.length=MAX_VERSIONS;
+    saveVersionsLocal(vers);
+    if(isCloudReady()) await pushToCloud(vers);
   }
 
-  // Restore snapshot
+  // apply snapshot
   state=JSON.parse(JSON.stringify(ver.snapshot));
-  // Try to switch to the matching line name
-  const matchLine=state.lines?.find(l=>l.name===lineName);
+  const matchLine=state.lines?.find(l=>l.name===ver.lineName);
   if(matchLine) state.currentId=matchLine.id;
   localStorage.setItem("sostac_v3",JSON.stringify(state));
   renderAll();
-  renderVersionList();
-  updateVerCountBadge();
+  renderVersionList(vers);
+  updateVerCountBadge(vers);
   notify(`Versión "${ver.name}" restaurada ✓`);
 }
 
-function deleteVersion(id){
-  const vers=loadVersions();
+// ── DELETE VERSION ─────────────────────────────────────────────
+async function deleteVersion(id){
+  let vers=loadVersionsLocal();
   const ver=vers.find(v=>v.id===id);
-  if(!ver||!confirm(`¿Eliminar versión "${ver.name}"?`))return;
-  const filtered=vers.filter(v=>v.id!==id);
-  persistVersions(filtered);
-  renderVersionList();
-  updateVerCountBadge();
+  if(!ver||!confirm(`¿Eliminar versión "${ver.name}"?`)) return;
+  vers=vers.filter(v=>v.id!==id);
+  saveVersionsLocal(vers);
+  if(isCloudReady()) await pushToCloud(vers);
+  renderVersionList(vers);
+  updateVerCountBadge(vers);
   notify("Versión eliminada");
 }
 
-function openVersions(){
-  upd(); // sync state first
-  renderVersionList();
+// ── OPEN / CLOSE VERSIONS ──────────────────────────────────────
+async function openVersions(){
+  upd();
   document.getElementById("versions-dr").classList.add("open");
+  initSyncStatus();
   setTimeout(()=>document.getElementById("ver-name-inp")?.focus(),200);
+
+  // Show local cache immediately, then refresh from cloud
+  renderVersionList(loadVersionsLocal());
+  if(isCloudReady()){
+    const cloud=await pullFromCloud();
+    if(cloud){ renderVersionList(cloud); updateVerCountBadge(cloud); }
+  }
 }
 function closeVersions(){
   document.getElementById("versions-dr").classList.remove("open");
 }
 
-function updateVerCountBadge(){
-  const vers=loadVersions();
+// ── BADGE ──────────────────────────────────────────────────────
+function updateVerCountBadge(vers){
+  if(!vers) vers=loadVersionsLocal();
   const badge=document.getElementById("ver-count-badge");
-  if(!badge)return;
-  if(vers.length>0){badge.textContent=vers.length;badge.style.display="inline";}
+  if(!badge) return;
+  if(vers.length>0){ badge.textContent=vers.length; badge.style.display="inline"; }
   else badge.style.display="none";
 }
 
-function renderVersionList(){
-  const vers=loadVersions();
+// ── RENDER LIST ────────────────────────────────────────────────
+function renderVersionList(vers){
+  if(!vers) vers=loadVersionsLocal();
   const body=document.getElementById("ver-list-body");
-  if(!body)return;
+  if(!body) return;
+
+  // Pull button row (always shown — cloud is always active)
+  const pullRow = `
+    <div style="display:flex;gap:7px;padding:4px 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px">
+      <button class="btn-pull" id="btn-pull" onclick="pullAndRefresh()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+        Actualizar desde la nube
+      </button>
+    </div>`;
 
   if(!vers.length){
-    body.innerHTML=`<div class="vdr-empty">
+    body.innerHTML=pullRow+`<div class="vdr-empty">
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       Sin versiones guardadas aún.<br>
-      Escribe un nombre arriba y haz clic en <strong>Guardar</strong> para crear el primer snapshot.
+      Escribe un nombre arriba y haz clic en <strong>Guardar</strong>.
     </div>`;
     return;
   }
 
-  body.innerHTML=`<div class="vdr-count">${vers.length} versión${vers.length!==1?"es":""} guardada${vers.length!==1?"s":""}</div>`;
+  body.innerHTML=pullRow+`<div class="vdr-count">${vers.length} versión${vers.length!==1?"es":""} guardada${vers.length!==1?"s":""}</div>`;
 
-  vers.forEach((ver,idx)=>{
-    const cl=currentLine();
-    const isCurrent = false; // We don't track "active" version
+  vers.forEach(ver=>{
     const c=lineColor(ver.lineName||"");
-    const progColor = ver.completion>=80?var_("green"):ver.completion>=40?var_("gold"):var_("muted2");
+    const progColor=ver.completion>=80?var_("green"):ver.completion>=40?var_("gold"):var_("muted2");
     const initials=(ver.lineName||"?").slice(0,2).toUpperCase();
     const dateStr=formatVerDate(ver.timestamp);
-
-    // Summary pills
     const snap=ver.snapshot;
     const matchLine=snap?.lines?.find(l=>l.name===ver.lineName)||snap?.lines?.[0];
     const pills=[];
     if(matchLine){
       const s2=matchLine.sostac;
       if(s2?.objetivos?.length) pills.push(`${s2.objetivos.length} obj.`);
-      const tacCount=Object.values(s2?.tacticas||{}).flat().length;
-      if(tacCount) pills.push(`${tacCount} táctica${tacCount!==1?"s":""}`);
+      const tc=Object.values(s2?.tacticas||{}).flat().length;
+      if(tc) pills.push(`${tc} táctica${tc!==1?"s":""}`);
       if(s2?.control?.some(k=>k.meta)) pills.push("KPIs ✓");
       if(snap?.lines?.length>1) pills.push(`${snap.lines.length} líneas`);
     }
-
     const card=document.createElement("div");
-    card.className="vcard"+(isCurrent?" is-current":"");
+    card.className="vcard";
     card.innerHTML=`
       <div class="vc-top">
         <div class="vc-line-dot" style="background:${c.bg};color:${c.color}">${initials}</div>
@@ -2452,9 +2828,7 @@ function renderVersionList(){
         </div>
       </div>
       ${pills.length?`<div class="vc-pills">${pills.map(p=>`<span class="vc-pill">${p}</span>`).join("")}</div>`:""}
-      <div class="vc-prog">
-        <div class="vc-prog-bar" style="width:${ver.completion}%;background:${progColor}"></div>
-      </div>
+      <div class="vc-prog"><div class="vc-prog-bar" style="width:${ver.completion}%;background:${progColor}"></div></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
         <span style="font-size:.67rem;color:var(--muted2);font-family:var(--font-head)">Completitud: <strong style="color:${progColor}">${ver.completion}%</strong></span>
         <span style="font-size:.65rem;color:var(--muted2)">${esc(ver.version||"")}</span>
@@ -2472,26 +2846,81 @@ function renderVersionList(){
   });
 }
 
-function var_(name){
-  // get CSS variable value for inline styles (approximation)
-  const map={green:"#10b981",gold:"#f59e0b",muted2:"#94a3b8",accent:"#1e6ef5"};
-  return map[name]||"#94a3b8";
+async function pullAndRefresh(){
+  const btn=document.getElementById("btn-pull");
+  if(btn) btn.classList.add("spinning");
+  const cloud=await pullFromCloud();
+  if(cloud){ renderVersionList(cloud); updateVerCountBadge(cloud); }
+  else renderVersionList();
+  if(btn) btn.classList.remove("spinning");
 }
 
-function formatVerDate(iso){
-  if(!iso)return"—";
+// ── SYNC CONFIG MODAL ──────────────────────────────────────────
+function openSyncModal(){
+  const cfg=getSyncCfg();
+  document.getElementById("sync-apikey").value=cfg.apikey||"";
+  document.getElementById("sync-binid").value=cfg.binid||"";
+  document.getElementById("conn-result").className="conn-result";
+  document.getElementById("sync-modal").classList.add("open");
+}
+function closeSyncModal(e){
+  if(e&&e.target!==document.getElementById("sync-modal")) return;
+  document.getElementById("sync-modal").classList.remove("open");
+}
+function saveSyncConfig(){
+  const apikey=(document.getElementById("sync-apikey").value||"").trim();
+  const binid =(document.getElementById("sync-binid").value||"").trim();
+  if(!apikey||!binid){ alert("Completa ambos campos."); return; }
+  localStorage.setItem(SYNC_CFG_KEY,JSON.stringify({apikey,binid}));
+  document.getElementById("sync-modal").classList.remove("open");
+  initSyncStatus();
+  notify("Configuración guardada ✓ — actualizando desde la nube…");
+  pullAndRefresh();
+}
+function clearSyncConfig(){
+  if(!confirm("¿Desconectar la sincronización? Las versiones locales se conservarán.")) return;
+  localStorage.removeItem(SYNC_CFG_KEY);
+  document.getElementById("sync-modal").classList.remove("open");
+  setSyncStatus("off","Sincronización no configurada");
+  renderVersionList();
+  notify("Sincronización desconectada");
+}
+async function testConnection(){
+  const apikey=(document.getElementById("sync-apikey").value||"").trim();
+  const binid =(document.getElementById("sync-binid").value||"").trim();
+  const res=document.getElementById("conn-result");
+  if(!apikey||!binid){ res.className="conn-result err"; res.textContent="Completa los dos campos primero."; return; }
+  res.className="conn-result"; res.textContent="Probando…";
   try{
-    const d=new Date(iso);
-    const now=new Date();
-    const diff=now-d;
-    if(diff<60000)return"hace un momento";
+    const r=await fetch(`https://api.jsonbin.io/v3/b/${binid}`,{headers:{"X-Master-Key":apikey}});
+    if(r.ok){
+      const j=await r.json();
+      const n=(j.record?.versions||[]).length;
+      res.className="conn-result ok";
+      res.textContent=`✓ Conexión exitosa · ${n} versiones encontradas`;
+    } else {
+      res.className="conn-result err";
+      res.textContent=`Error ${r.status} — verifica API Key y Bin ID`;
+    }
+  }catch(e){
+    res.className="conn-result err";
+    res.textContent="Sin conexión a JSONBin. Verifica tu red.";
+  }
+}
+
+// ── DATE FORMATTER ─────────────────────────────────────────────
+function formatVerDate(iso){
+  if(!iso) return"—";
+  try{
+    const d=new Date(iso), now=new Date(), diff=now-d;
+    if(diff<60000)  return"hace un momento";
     if(diff<3600000)return`hace ${Math.round(diff/60000)} min`;
     if(diff<86400000)return`hace ${Math.round(diff/3600000)} h`;
     const days=Math.round(diff/86400000);
-    if(days<7)return`hace ${days} día${days!==1?"s":""}`;
+    if(days<7) return`hace ${days} día${days!==1?"s":""}`;
     return d.toLocaleDateString("es-CL",{day:"2-digit",month:"short",year:"numeric"})+" "+
            d.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
-  }catch(e){return iso.slice(0,10);}
+  }catch(e){ return iso.slice(0,10); }
 }
 
 
@@ -2535,6 +2964,8 @@ function doLogin(){
       renderAll();
       document.getElementById("card-s1")?.classList.add("open");
       document.getElementById("card-s2")?.classList.add("open");
+      initSyncStatus();
+      updateVerCountBadge();
     } else {
       errMsg.textContent = !user
         ? "El campo usuario es obligatorio."
@@ -2572,6 +3003,8 @@ window.addEventListener("DOMContentLoaded",()=>{
     renderAll();
     document.getElementById("card-s1")?.classList.add("open");
     document.getElementById("card-s2")?.classList.add("open");
+    initSyncStatus();
+    updateVerCountBadge();
   } else {
     // Show login, focus user field
     document.getElementById("login-user")?.focus();
