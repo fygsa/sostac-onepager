@@ -2465,11 +2465,14 @@ function var_(n){ return({green:"#10b981",gold:"#f59e0b",muted2:"#94a3b8",accent
 // ══════════════════════════════════════════════════════════════
 
 const SYNC_API_KEY  = "$2a$10$Cb0/4owNRPHw4jgDX8wlmuPHM5NkL2VXEKpufeWvQTnoXYD5uln56";
-const SYNC_BIN_SEED = "sostac_bin_id_v1";   // localStorage key for the BinID
-const SYNC_CFG_KEY  = "sostac_sync_cfg";    // kept for legacy compat
+const SYNC_BIN_ID   = "699708cbae596e708f3741cb";  // bin compartido Antel
+const SYNC_BIN_SEED = "sostac_bin_id_v1";
+const SYNC_CFG_KEY  = "sostac_sync_cfg";
 const JSONBIN_BASE  = "https://api.jsonbin.io/v3/b";
 
-// ── Headers (uses X-Access-Key, not X-Master-Key) ────────────
+// Forzar siempre el bin correcto — ignora cualquier valor previo en localStorage
+function getBinId(){ return SYNC_BIN_ID; }
+function setBinId(id){ /* no-op, el bin está hardcodeado */ }
 function syncHeaders(extra={}){
   return {
     "Content-Type": "application/json",
@@ -2478,34 +2481,10 @@ function syncHeaders(extra={}){
   };
 }
 
-// ── Bin ID — auto-provisioned on first use ───────────────────
-function getBinId(){ return localStorage.getItem(SYNC_BIN_SEED)||null; }
-function setBinId(id){ localStorage.setItem(SYNC_BIN_SEED, id); }
+// Bin siempre disponible — no necesita crearse
+async function ensureBin(){ return true; }
 
-// Called once on startup / login — creates bin if doesn't exist
-async function ensureBin(){
-  if(getBinId()) return true;   // already provisioned
-  setSyncStatus("syncing","Inicializando almacenamiento en la nube…");
-  try{
-    const r=await fetch(JSONBIN_BASE,{
-      method:"POST",
-      headers:syncHeaders({"X-Bin-Name":"SOSTAC_Versiones","X-Bin-Private":"false"}),
-      body:JSON.stringify({versions:[]}),
-    });
-    if(!r.ok) throw new Error(`HTTP ${r.status}`);
-    const j=await r.json();
-    const id=j.metadata?.id||j.record?.id||j?.metadata?.id;
-    if(!id) throw new Error("No bin ID in response");
-    setBinId(id);
-    setSyncStatus("ok","Almacenamiento en la nube listo ✓");
-    return true;
-  }catch(e){
-    setSyncStatus("err",`Error al inicializar: ${e.message}`);
-    return false;
-  }
-}
-
-function isCloudReady(){ return !!getBinId(); }
+function isCloudReady(){ return true; }
 
 // ── getSyncCfg kept for compatibility ────────────────────────
 function getSyncCfg(){ return {apikey:SYNC_API_KEY, binid:getBinId()}; }
